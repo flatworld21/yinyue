@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看得见的音乐课</title>
+<meta name="claude:search" content="一份零基础音乐课的调研与课程规划，共 12 节课、4 个单元。页面里有十个可以直接玩的动画教具、一个接拍子小游戏和一个写歌工作台，包括五声音阶节奏格子、声波、节奏披萨、音阶楼梯、旋律过山车、和弦表情脸、四和弦转盘、乐队分层，点击即可出声。风格是色彩鲜明的卡通海报，适合当作音乐启蒙课、乐理入门课的课程设计方案。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- 不阻塞页面：连不上字体服务器时先用系统字体，按钮照常能点 -->
+<style>
+/* 布局思路：钴蓝通栏开场放一个能玩的教具，其后是白底左对齐的方案正文，动画教具用墨线粗框的"舞台"突出 */
+:root{
+  color-scheme: light;
+  --ground:#f5f7fd;      /* 偏蓝的冷白底 */
+  --ink:#1a1a3d;         /* 靛墨 */
+  --ink-soft:#585a7c;
+  --line:#d5daee;
+  --cobalt:#2748f0;      /* 主色 */
+  --tomato:#ff4b3e;      /* 强调 */
+  --sun:#ffc928;
+  --mint:#14b892;
+  --card:#ffffff;
+  --display:"ZCOOL KuaiLe","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* 开场 */
+.hero{background:var(--cobalt);color:#fff;padding:44px 0 52px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:.02em}
+.hero h1 span{color:var(--sun)}
+.hero .lead{font-size:18px;margin-top:18px;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{border:2px solid rgba(255,255,255,.55);border-radius:99px;padding:2px 12px;font-size:14px}
+.seq{background:var(--ink);border-radius:22px;padding:18px;box-shadow:8px 8px 0 var(--sun)}
+.seq-hint{font-size:14px;color:#c9cdf2;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:2.4em repeat(8,minmax(0,1fr));gap:6px;align-items:center}
+.grid .lab{display:block;margin:0;font-family:var(--display);font-size:15px;color:#c9cdf2}
+.cell{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);padding:0;position:relative;min-width:0}
+.cell.now{border-color:#fff}
+.cell.on{background:var(--c);border-color:var(--c);animation:bob 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.2s)}
+.cell.on::before,.cell.on::after{content:"";position:absolute;top:36%;width:14%;height:18%;border-radius:50%;background:var(--ink)}
+.cell.on::before{left:28%}.cell.on::after{right:28%}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{border:2.5px solid var(--ink);background:var(--card);border-radius:12px;padding:6px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.go{background:var(--sun)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seq .btn{border-color:#fff;box-shadow:3px 3px 0 rgba(255,255,255,.35)}
+.seq .btn:not(.go){background:transparent;color:#fff}
+.seq .btn.go{color:var(--ink)}
+.seq label{font-size:14px;color:#c9cdf2;display:flex;align-items:center;gap:8px;margin-left:auto}
+input[type=range]{accent-color:var(--tomato);width:120px;max-width:100%}
+
+/* 正文 */
+section{padding:56px 0 8px}
+.eyebrow{display:inline-block;font-family:var(--display);font-size:15px;background:var(--ink);color:#fff;border-radius:6px;padding:0 10px;margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,40px)}
+.intro{max-width:36em;margin-top:12px;color:var(--ink-soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+h3{font-size:22px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1.5px solid var(--line)}
+th{font-size:13px;color:var(--ink-soft);font-weight:500}
+td b{color:var(--cobalt)}
+.tablebox{overflow-x:auto}
+.note{font-size:14px;color:var(--ink-soft);border-left:4px solid var(--sun);padding-left:12px;margin-top:22px;max-width:44em}
+.rules{counter-reset:r;list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+.rules li{counter-increment:r;border-top:3px solid var(--ink);padding-top:10px}
+.rules li::before{content:counter(r);font-family:var(--display);font-size:34px;line-height:1;color:var(--tomato);display:block}
+.rules strong{font-family:var(--display);font-weight:400;font-size:20px;display:block}
+.rules span{font-size:14.5px;color:var(--ink-soft)}
+
+/* 课程地图 */
+.unit{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;margin-top:26px;padding-top:20px;border-top:3px solid var(--ink)}
+.unit-head .no{font-family:var(--display);font-size:15px;color:#fff;background:var(--u);display:inline-block;border-radius:6px;padding:0 9px}
+.unit-head h3{margin-top:8px}
+.unit-head p{font-size:14px;color:var(--ink-soft)}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lesson{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.lesson h4{margin:0;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.25}
+.lesson h4 i{font-style:normal;color:var(--u);margin-right:6px}
+.lesson dl{margin:0;font-size:14px;line-height:1.6;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px}
+.lesson dt{font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.lesson dd{margin:0}
+.try{align-self:flex-start;margin-top:auto;border:0;background:var(--u);color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700}
+
+/* 动画实验室 */
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.stage{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.stage h3{margin:0}
+.stage .say{font-size:14.5px;color:var(--ink-soft)}
+.stage svg,.stage canvas{width:100%;display:block;border-radius:10px;background:var(--ground)}
+.stage canvas{height:170px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ctrl label{font-size:14px;display:flex;align-items:center;gap:6px}
+.readout{font-size:14.5px;font-weight:700;min-height:1.75em}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
+svg text{font-family:var(--body);fill:var(--ink)}
+.key{cursor:pointer}
+
+.stage.wide{grid-column:1/-1}
+.roll{display:grid;grid-template-columns:3em repeat(16,minmax(0,1fr));gap:3px;align-items:center;font-size:13px;font-weight:700}
+.roll i{height:24px;border-radius:5px;background:var(--ground);border:2px solid transparent}
+.roll i.now{border-color:var(--ink)}
+.blocks{display:flex;gap:8px;padding:8px 0}
+.blocks button{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:12px;padding:20px 0;font-weight:700;font-size:26px;background:var(--c);color:#fff;transition:transform .12s,box-shadow .12s}
+.blocks button.now{transform:translateY(-6px);box-shadow:0 6px 0 var(--sun)}
+#coaster circle{transition:cx .1s,cy .1s}
+
+.lv{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:0 9px;font-size:12.5px;font-weight:700;white-space:nowrap;line-height:1.6}
+.lv.a{background:var(--mint);color:#fff}.lv.b{background:var(--sun)}.lv.c{background:var(--card)}
+.sub{margin-top:36px}
+td small{color:var(--ink-soft);font-size:12.5px}
+.src{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0;padding-left:1.2em;columns:2;column-gap:32px}
+.src li{break-inside:avoid;margin-bottom:4px}
+.src a{color:var(--cobalt)}
+@media (max-width:820px){.src{columns:1}}
+
+.sgrid{display:grid;grid-template-columns:2.6em repeat(16,minmax(0,1fr));gap:4px;align-items:center;font-size:13px;font-weight:700}
+.sgrid em{grid-column:span 4;font-style:normal;color:#fff;text-align:center;border-radius:6px;border:2px solid var(--ink)}
+.sgrid button{height:30px;border-radius:8px;border:2px solid var(--line);background:var(--ground);padding:0;min-width:0}
+.sgrid button.on{background:var(--c);border-color:var(--ink)}
+.sgrid button.now{border-color:var(--ink);box-shadow:0 0 0 2px var(--sun)}
+.stage.big .sgrid button{height:5vh}
+/* 转盘下面的歌词：四句跟着四个和弦走，唱到哪个字亮哪个字 */
+.sing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-weight:700;font-size:15px;min-height:1.9em}
+.sing span{border-bottom:4px solid var(--c)}
+.sing b{border-radius:4px}
+.sing b.now{background:var(--sun)}
+.stage.big .sing{font-size:26px}
+@media (max-width:560px){.sing{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.songs summary{cursor:pointer;font-weight:700;font-size:14.5px}
+.songs p,.songs li{font-size:14px}
+.songs ul{margin:8px 0;padding-left:1.2em}
+.pick{font:inherit;font-size:14px;font-weight:700;border:2.5px solid var(--ink);border-radius:12px;padding:6px 8px;background:var(--card);color:var(--ink);min-width:0;max-width:13em}
+#sdName{flex:0 1 11em}
+.stage.big .pick,.stage.big #sdName{font-size:18px}
+.code{font:inherit;font-size:14px;border:2.5px solid var(--ink);border-radius:12px;padding:6px 10px;min-width:0;flex:1 1 220px;background:var(--card);color:var(--ink)}
+#sdForm span,#sdEdit span{font-size:14px;font-weight:700}
+#sdForm .btn{color:#fff;min-width:3em}
+#sdForm .btn.now{transform:translateY(-4px);box-shadow:0 7px 0 var(--sun)}
+
+.qbar{display:grid;grid-template-columns:3em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14.5px;font-weight:700;margin-top:6px}
+.qbar i{display:block;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.qbar i b{display:block;height:100%;background:var(--cobalt)}
+.qhist{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0;padding-left:1.2em}
+
+/* 大屏模式 */
+.stage h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bigbtn{font-family:var(--body);font-size:13px;font-weight:700;border:2px solid var(--ink);background:var(--ground);border-radius:99px;padding:1px 12px;flex:none}
+.stage.big{position:fixed;inset:0;z-index:50;border-radius:0;box-shadow:none;overflow:auto;padding:4vmin 6vmin;justify-content:safe center;font-size:20px}
+.stage.big>*{flex-shrink:0}
+#lab-studio.big{padding-top:2vmin;padding-bottom:2vmin;gap:8px}
+#lab-studio.big .say,#timer.big .say{display:none}
+.stage.big h3{font-size:34px}
+.stage.big .say,.stage.big .readout{font-size:20px}
+.stage.big svg{max-height:58vh}
+.stage.big #stair{max-height:48vh}
+@media (max-height:660px){.stage.big #stair{max-height:42vh}}
+.stage.big canvas{height:46vh !important}
+@media (max-height:660px){.stage.big .sgrid button{height:3.9vh}.stage.big svg{max-height:46vh}.stage.big{gap:8px}}
+body.lock{overflow:hidden}
+/* 嵌在别的页面里时不能打印；能不能下载要等平台答复，答复可以才加上 .cansave */
+body.framed .local,body.framed:not(.cansave) .dl{display:none}
+.stage.big{max-width:none !important;margin:0 !important}
+
+/* 课堂计时条 */
+.tbar{display:flex;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;height:46px}
+.tbar div{position:relative;background:var(--ground);border-right:2.5px solid var(--ink);min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tbar div:last-child{border-right:0}
+.tbar div i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--k)}
+.tbar div span{position:relative;font-size:13px;font-weight:700;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:0 7px;line-height:1.5;white-space:nowrap}
+.tbar div.now{box-shadow:inset 0 0 0 3px var(--sun)}
+.mini{margin-left:auto;font-family:var(--body);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;border:2px solid var(--ink);border-radius:99px;padding:0 14px;background:var(--card);white-space:nowrap}
+.mini.soon{background:var(--sun);color:#1a1a3d}
+.stage.big .tbar{height:16vh}
+.stage.big .tbar div span{font-size:20px}
+.stage.big #tmRead{font-size:40px !important}
+@media (max-width:560px){.tbar div span{display:none}}
+
+@media print{
+  .try,.one,.bigbtn,#plPrint{display:none !important}
+  .plan{break-inside:avoid}
+  body.pp header,body.pp footer,body.pp main>section:not(#sec-plans){display:none}
+  /* 教案打印稿：A4，一页两课，共 6 页 */
+  body.pp{background:#fff;font-size:14px}
+  body.pp section{padding:0}
+  body.pp .wrap{max-width:none;padding:0}
+  body.pp #sec-plans .eyebrow,body.pp #sec-plans .intro{display:none}
+  body.pp #sec-plans h2{font-size:22px}
+  body.pp .plans{display:block;margin-top:8px}
+  body.pp .plan{margin-bottom:10px}
+  body.pp .plan:nth-child(even):not(:last-child){break-after:page}
+  body.pp .plan.no{display:none}
+  body.pp .plan:has(~.no),body.pp .no~.plan{break-after:auto !important}
+  body.pp .plan summary{padding:8px 14px}
+  body.pp .plan-body{gap:10px;padding-bottom:12px}
+  body.pp .plan ol{gap:6px}
+  body.pp .plan ol li{font-size:13.5px;line-height:1.6}
+}
+@page{size:A4;margin:12mm}
+@media (max-width:560px){
+  /* 手机上格子太窄点不准，改成固定宽度、左右滑动，唱名固定在左边 */
+  .sgrid{grid-template-columns:2.6em repeat(16,34px);overflow-x:auto;padding-bottom:6px;position:relative}
+  .sgrid button{height:34px}
+  .sgrid span{position:sticky;left:0;z-index:1;background:var(--card);align-self:stretch;display:flex;align-items:center}
+}
+
+/* 教案 */
+.plans{display:grid;gap:10px;margin-top:26px}
+.plan{background:var(--card);border:2px solid var(--ink);border-radius:14px}
+.plan u{text-decoration:none}
+#tmRows div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:6px;font-size:14.5px}
+#tmRows span{min-width:15em}
+#tmRows .btn{padding:2px 12px;font-size:14px}
+#tmRec .code{width:100%;margin:12px 0}
+#tmRec summary,#tmHow summary{cursor:pointer;font-weight:700;font-size:14.5px}
+#tmHow p{margin-top:6px}
+.stage.big #tmRec,.stage.big #tmHow{font-size:20px}
+.plan summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-family:var(--display);font-size:20px;list-style:none}
+.plan summary::-webkit-details-marker{display:none}
+.plan summary::before{content:"+";font-family:var(--body);font-weight:700;width:1em;color:var(--u)}
+.plan[open] summary::before{content:"−"}
+.plan summary i{font-style:normal;color:var(--u)}
+.medal{margin-left:auto;font-family:var(--body);font-size:13px;font-weight:700;background:var(--sun);border:2px solid var(--ink);border-radius:99px;padding:0 10px}
+.plan-body{padding:4px 16px 18px;display:grid;gap:14px}
+.plan blockquote{margin:0;font-family:var(--display);font-size:19px;border-left:5px solid var(--u);padding-left:12px}
+.plan ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.plan ol li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;font-size:15px}
+.plan ol b{display:flex;align-self:start;align-items:center;gap:7px;white-space:nowrap}
+.plan ol b::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--k);border:2px solid var(--ink);flex:none;align-self:center}
+.plan .trap{font-size:14.5px;background:var(--ground);border-radius:10px;padding:10px 12px}
+.plan .trap b{color:var(--tomato)}
+.plan .try{justify-self:start}
+@media (max-width:460px){.plan ol li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* 一节课 */
+.clock{display:flex;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;margin-top:26px;font-family:var(--display);font-size:20px}
+.clock div{background:var(--k);color:var(--t,#fff);text-align:center;padding:10px 0;min-width:0;border-right:2.5px solid var(--ink)}
+.clock div:last-child{border-right:0}
+.legend{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;font-size:14.5px}
+.legend b{display:flex;align-items:center;gap:8px;font-size:16px}
+.legend b::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--k);border:2px solid var(--ink);flex:none}
+.legend span{color:var(--ink-soft)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;font-size:15px}
+.steps li b{font-family:var(--display);font-weight:400;color:var(--cobalt)}
+ul.plain{margin:0;padding-left:1.2em;font-size:15px}
+footer{padding:48px 0 56px;font-size:13.5px;color:var(--ink-soft)}
+
+@media (max-width:820px){
+  .hero .wrap,.two,.lab{grid-template-columns:minmax(0,1fr)}
+  .rules,.legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .unit{grid-template-columns:minmax(0,1fr)}
+  .lessons{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:460px){
+  .rules,.legend,.split{grid-template-columns:minmax(0,1fr)}
+  .seq label{margin-left:0}
+  .clock{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cell.on{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>看得见的<br><span>音乐课</span></h1>
+      <p class="lead">12 节课，从零基础到写出自己的第一首歌。每个概念都配一个能点、能动、能出声的动画，先玩明白，再讲名字。</p>
+      <ul class="chips">
+        <li>零基础</li><li>默认 8 到 12 岁，可改给幼儿和成人</li><li>12 节 × 45 分钟</li><li>一块大屏加一个音箱就能开课</li>
+      </ul>
+    </div>
+    <div class="seq" aria-label="五声音阶节奏格子">
+      <p class="seq-hint">先玩一下：点格子放小音符，再按播放。这里只有五声音阶的音，怎么点都好听。</p>
+      <div class="grid" id="grid"></div>
+      <p class="seq-hint" id="seqSay" style="margin:12px 0 0" hidden></p>
+      <div class="bar">
+        <button class="btn go" id="seqPlay">播放</button>
+        <button class="btn" id="seqRand">随机来一段</button>
+        <button class="btn" id="seqClear">清空</button>
+        <button class="btn" id="seqBack" hidden>找回刚才的</button>
+        <label for="seqWork" style="margin-left:0">存到 <select class="pick" id="seqWork"></select></label>
+        <button class="btn" id="seqToA">存进写歌 A 段</button>
+        <button class="btn" id="seqToB">存进写歌 B 段</button>
+        <label for="seqBpm">速度 <input type="range" id="seqBpm" min="60" max="160" value="104"></label>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <span class="eyebrow">调查</span>
+  <h2>音乐课为什么容易变无聊</h2>
+  <p class="intro">问题很少出在音乐本身，多半出在顺序上：先讲符号，后听声音。下面把常见的卡点和成熟教学法、热门音乐产品的做法放在一起对照。</p>
+  <div class="two">
+    <div>
+      <h3>五个卡点和对应解法</h3>
+      <div class="tablebox"><table>
+        <tr><th>常见做法</th><th>学生的感受</th><th>这门课怎么改</th></tr>
+        <tr><td>先教五线谱和术语</td><td>还没听到声音就要背</td><td><b>先发声，后命名</b></td></tr>
+        <tr><td>用定义解释时值、音程</td><td>抽象，记不住</td><td><b>一个概念配一个生活比喻</b>和一个可操作动画</td></tr>
+        <tr><td>老师连讲二十分钟</td><td>走神</td><td><b>每 5 到 12 分钟换一种活动</b></td></tr>
+        <tr><td>练完等老师点评</td><td>不知道自己对不对</td><td><b>游戏式即时反馈</b>，对了当场亮灯</td></tr>
+        <tr><td>只模仿，不创作</td><td>学的东西不是自己的</td><td><b>每节课带走一件小作品</b></td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3>从谁那里借了什么</h3>
+      <div class="tablebox"><table>
+        <tr><th>来源</th><th>它的核心做法</th><th>借来用在</th></tr>
+        <tr><td>奥尔夫</td><td>语言、动作、打击乐一起学</td><td>用口令和拍手学节奏</td></tr>
+        <tr><td>柯达伊</td><td>唱名手势，节奏读作 ta、ti-ti</td><td>节奏读法、音阶手势</td></tr>
+        <tr><td>达尔克罗兹</td><td>体态律动，用身体感受拍子</td><td>走、跑、停的热身</td></tr>
+        <tr><td>铃木</td><td>像学母语一样，先听后读</td><td>大量听和模仿在前</td></tr>
+        <tr><td>节奏游戏</td><td>下落音符，命中即反馈</td><td>课堂小游戏的判定</td></tr>
+        <tr><td>瀑布流钢琴视频</td><td>位置表示音高，长度表示时值</td><td>所有动画的画法</td></tr>
+        <tr><td>音乐沙盒网站</td><td>没有错误答案，随手就能成曲</td><td>创作环节的兜底设计</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>这些做法的证据有多硬</h3>
+    <p class="intro" style="margin:0 0 14px">2026 年 12 月联网检索了公开研究，逐条核对上面的做法。有的站得住，有的只是经验，有一条还查出了副作用。</p>
+    <div class="tablebox"><table>
+      <tr><th>做法</th><th>查到了什么</th><th>证据</th><th>对这门课意味着什么</th></tr>
+      <tr><td>用动画讲概念</td><td>2007 年一项元分析汇总 26 项研究，动画比静态图的学习效果平均高出 0.37 个标准差；动画画的是内容本身时效果更明显。2016 年一项规模更大的元分析给出的数更小，约 0.23。</td><td><span class="lv a">较强</span></td><td>有用，但幅度不大。每个动画只画概念本身，不加装饰性动效。</td></tr>
+      <tr><td>分成小段，让学习者自己控制节奏</td><td>2019 年一项元分析汇总 56 项研究、88 组比较，把教学内容切成小段并由学习者控制进度，对记忆和迁移都有小到中等的正向效果。</td><td><span class="lv a">较强</span></td><td>这正是样机的做法：每个动画都要自己点、自己拖，一次只讲一件事。六段式课堂也保留。</td></tr>
+      <tr><td>先听后读</td><td>2022 年一篇综述只找到 14 篇期刊研究和 7 篇学位论文，结论方向一致：先靠耳朵学的初学者在节奏、听奏、视奏上有进步。2024 年一项 43 人的对照实验结果相同。</td><td><span class="lv b">中等</span></td><td>保留这条原则。研究少、样本小，不把它说成定论。</td></tr>
+      <tr><td>游戏化</td><td>多篇综述一致发现能提高动机和参与度，但有综述提示这种提升会随时间减弱。对学习成绩的影响结论不一。专门针对音乐的实证研究很少，2011 到 2023 年只有 15 项。</td><td><span class="lv b">动机中等</span> <span class="lv c">成绩偏弱</span></td><td>游戏规则里必须藏着当天的知识点。每课换一种玩法，徽章只做记录，不当主要动力。</td></tr>
+      <tr><td>给音符上颜色</td><td>1991 年一项研究里，65% 的学生觉得彩色谱更容易，但用彩色谱学的学生去读普通乐谱时成绩反而更低，对颜色产生了依赖。另一项一年级学生的研究发现颜色对节奏读谱没有显著帮助，只是学生更喜欢。</td><td><span class="lv b">中等，是警告</span></td><td>颜色永远和高低位置一起出现。音阶楼梯加了“去色挑战”，从第 10 课起定期关掉颜色检查。</td></tr>
+      <tr><td>身体律动</td><td>检索到的多是小样本研究和学位论文，摘要里看不到效应量，没有核到全文。</td><td><span class="lv c">偏弱</span></td><td>保留，因为它同时解决久坐走神的问题。不宣称它能提高音准或节奏成绩。</td></tr>
+      <tr><td>音乐沙盒网站</td><td>没有找到对照研究，只有大量教师教案和使用心得。</td><td><span class="lv c">只有实践经验</span></td><td>当创作工具用，不指望它单独教会概念。</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sub">
+    <h3>和现成产品对标</h3>
+    <div class="tablebox"><table>
+      <tr><th>产品</th><th>它是什么</th><th>内容顺序</th><th>它没有的</th></tr>
+      <tr><td>Ableton 的 Learning Music</td><td>免费的浏览器互动自学课，面向想做音乐的成年初学者</td><td>节拍、音符与音阶、和弦、贝斯线、旋律、曲式，进阶部分有调式和五声音阶</td><td>不面向课堂，没有身体活动和小组游戏，不对学习者的表现给反馈</td></tr>
+      <tr><td>Chrome Music Lab</td><td>一组免登录的音乐小实验，作品可以用链接分享</td><td>没有顺序，各实验互相独立</td><td>没有课程和教案，怎么用全靠老师自己设计</td></tr>
+      <tr><td>这门课</td><td>给老师在教室里用的 12 节课</td><td>声音与节奏、旋律、和声、成品</td><td>作品靠复制一串代码来分享和交作业，没有在线作品库</td></tr>
+    </table></div>
+    <p style="font-size:15px;margin-top:12px;max-width:44em">两点结论。第一，这门课的内容顺序和成熟的自学课基本一致，骨架没有走偏。第二，一篇 2025 年的综述发现，音乐教学游戏的研究大多集中在听辨问答类，节奏类和与课程整合的游戏研究得少。这门课恰好落在研究少的那一块，所以更需要靠自己试课来验证，下面的听力小测就是为此准备的。</p>
+  </div>
+
+  <div class="two sub">
+    <div>
+      <h3>查完之后改了什么</h3>
+      <ul class="plain">
+        <li>音阶楼梯新增“去色挑战”，防止学生只认颜色不认高低</li>
+        <li>旋律过山车新增三首民歌：江苏的《茉莉花》、四川的《康定情歌》、朝鲜半岛和中国朝鲜族都在唱的《阿里郎》。三句都只用五声音阶里的音，补上文化理解这一块</li>
+        <li>评价方式里写明：徽章只做记录，每课换游戏玩法</li>
+        <li>页脚的配色说明改准确了：la 和 si 的颜色是本页自定的</li>
+        <li>新增课前课后对比用的听力小测，题型照着学术测验常用的“听两段再比较”来做</li>
+      </ul>
+    </div>
+    <div>
+      <h3>和课标对照</h3>
+      <p style="font-size:15px">2022 年版义务教育课标把音乐并入“艺术”课程，1 到 7 年级以音乐、美术为主线。按它的四项核心素养对照这门课：</p>
+      <div class="tablebox"><table>
+        <tr><th>素养</th><th>这门课里对应</th><th>够不够</th></tr>
+        <tr><td>审美感知<br><small>发现和感受美的特征</small></td><td>每课的听辨、看动画</td><td>够</td></tr>
+        <tr><td>艺术表现<br><small>用艺术语言传情达意</small></td><td>唱、拍、动身体</td><td>够</td></tr>
+        <tr><td>创意实践<br><small>综合运用所学去创新</small></td><td>每课一件作品，最后一首歌</td><td>够</td></tr>
+        <tr><td>文化理解<br><small>领会作品的人文内涵</small></td><td>第 5 课五声音阶、宫徵羽三种调式；第 6 课的茉莉花、康定情歌、阿里郎</td><td>基本够。三首之外，建议再换进一首学员家乡的民歌</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <p class="note">说明：以上研究结论来自检索结果的摘要，没有逐篇读全文。四项核心素养已对照课标转载文本确认，括号里的释义是概括，不是原文。茉莉花开头一句已对照维基百科词条里的乐谱核对过；康定情歌开头两句对照的是中文维基百科词条里的乐谱，阿里郎开头四小节对照的是英文维基百科词条里的乐谱。另外仍然没有对你的学员做过问卷，建议把第 1 课当作摸底课，按现场反应再调难度和节奏。</p>
+  <ul class="src">
+    <li><a href="https://www.leibniz-ipn.de/en/research/publications/instructional-animation-versus-static-pictures-a-meta-analysis">Höffler 和 Leutner，2007，动画与静态图的元分析</a></li>
+    <li><a href="https://link.springer.com/article/10.1007/s11251-021-09541-w">2021 年论文，含 2016 年元分析的数据</a></li>
+    <li><a href="https://www.ableton.com/fr/blog/learn-music-in-your-browser">Ableton，Learning Music 介绍</a></li>
+    <li><a href="https://europeanpurpose.com/tool/ableton-learning-music">European Purpose，Learning Music 评测</a></li>
+    <li><a href="https://japendi.publikasiindonesia.id/index.php/japendi/article/view/8772">2025 年音乐教学游戏的范围综述</a></li>
+    <li><a href="https://frontiersin.org/articles/10.3389/fpsyg.2018.00426/full">2018 年儿童旋律辨别与节奏同步测验</a></li>
+    <li><a href="https://eprints-gro.gold.ac.uk/38715/1/journal.pone.0317962.pdf">儿童音乐性筛查工具论文</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mo_Li_Hua">维基百科，Mo Li Hua 词条及乐谱</a></li>
+    <li><a href="https://zh.wikipedia.org/wiki/%E5%BA%B7%E5%AE%9A%E6%83%85%E6%AD%8C">中文维基百科，康定情歌词条及乐谱</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Arirang">维基百科，Arirang 词条及乐谱</a></li>
+    <li><a href="https://carnegiehall.org/Education/Programs/Musical-Explorers/Digital/Program-Six/Qian-Yi/Lesson-1">卡内基音乐厅，茉莉花教学页</a></li>
+    <li><a href="https://www.doi.org/10.1007/S10648-018-9456-4">Rey 等，2019，分段效应的元分析</a></li>
+    <li><a href="https://zy.gdedu.gov.cn/studio/index.php?r=studio%2Fpost%2Fview&sid=1085&id=47754">广东省教育资源平台，艺术课标转载</a></li>
+    <li><a href="http://www.moe.gov.cn/srcsite/A17/moe_794/moe_624/202212/t20221201_1009975.html">教育部，高等学校公共艺术课程指导纲要</a></li>
+    <li><a href="https://www.ensembleschools.com/blog/start-music-lessons/">Ensemble Schools，不同年龄的课时建议</a></li>
+    <li><a href="https://www.cambridge.org/core/product/5971CBA5156F0C285567025CC23ACBCB/core-reader">剑桥期刊论文，成人音乐学习者的需求</a></li>
+    <li><a href="https://journalhosting.ucalgary.ca/index.php/cjnse/article/view/75284/56372">Ausman，2022，先听后读的文献综述</a></li>
+    <li><a href="https://digitalcommons.liberty.edu/doctoral/5726">Bartz，2024，先听后读的对照实验</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10448467">2023 年游戏化与学习动机的系统综述</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10591086/">游戏化效果的元分析</a></li>
+    <li><a href="https://journal.idscipub.com/index.php/harmonia/article/download/1701/1122/18518">2025 年器乐教学游戏化综述</a></li>
+    <li><a href="https://journals.sagepub.com/doi/10.2307/3344609">Rogers，1991，彩色乐谱研究</a></li>
+    <li><a href="https://bearworks.missouristate.edu/theses/2672">Fair，一年级彩色节奏谱研究</a></li>
+    <li><a href="https://blog.google/outreach-initiatives/education/simple-music-making-everyone">谷歌对 Chrome Music Lab 的介绍</a></li>
+    <li><a href="https://news.bjd.com.cn/2022/12/16/10266324.shtml">京报网，2022 年版艺术课标报道</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression">维基百科，1-5-6-4 和弦进行</a></li>
+    <li><a href="https://www.soundslice.com/help/en/player/advanced/336/boomwhackers-colors/">Soundslice，彩色音筒配色表</a></li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">分析</span>
+  <h2>六条设计原则</h2>
+  <p class="intro">后面的每一节课、每一个动画都要过这六条。有一条做不到，就回去改。</p>
+  <ol class="rules">
+    <li><strong>30 秒内出声</strong><span>开课半分钟内，教室里必须响起学生自己弄出来的声音。</span></li>
+    <li><strong>先听后讲</strong><span>先让耳朵遇到现象，再给它起名字。术语是奖励，不是门槛。</span></li>
+    <li><strong>一个概念一个比喻</strong><span>时值是切披萨，音阶是爬楼梯，和弦是表情。比喻全课统一，不换来换去。</span></li>
+    <li><strong>能点就不讲</strong><span>凡是能让学生自己拖一下、点一下看结果的，老师就不口头解释。</span></li>
+    <li><strong>错了也好听</strong><span>创作环节用五声音阶和自动对拍兜底，保证第一次尝试就像样。</span></li>
+    <li><strong>每课一件作品</strong><span>哪怕只有 4 小节。12 节课攒下来，正好拼成最后那首歌。</span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">规划</span>
+  <h2>12 节课闯关地图</h2>
+  <p class="intro">四个单元对应音乐的四块积木：声音与节奏、旋律、和声、成品。每一课在下方实验室里都有做好的样机，最后一课用的是写歌工作台。</p>
+  <div id="map"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">构思</span>
+  <h2>动画实验室</h2>
+  <p class="intro">十个动画样机、一个课堂游戏，加上最后的写歌工作台，按课次排列。上课投屏时点样机右上角的“大屏”，它会铺满整个画面，按 Esc 退出。全部需要先点一下才会出声。</p>
+  <div class="lab">
+
+    <div class="stage" id="lab-wave">
+      <h3>声音橡皮筋</h3>
+      <p class="say">第 1 课。拖动滑块，看波形变密就是音变高，变胖就是音变响，换形状就是换音色。</p>
+      <canvas id="wave" aria-label="声波动画"></canvas>
+      <div class="ctrl">
+        <button class="btn go" id="waveOn" aria-pressed="false">发声</button>
+        <label for="wFreq">音高 <input type="range" id="wFreq" min="220" max="880" value="330"></label>
+        <label for="wVol">音量 <input type="range" id="wVol" min="5" max="100" value="60"></label>
+      </div>
+      <div class="ctrl" id="wTypes">
+        <button class="btn" data-t="sine" aria-pressed="true">圆润</button>
+        <button class="btn" data-t="square" aria-pressed="false">游戏机</button>
+        <button class="btn" data-t="sawtooth" aria-pressed="false">明亮</button>
+      </div>
+      <p class="readout" id="wRead"></p>
+    </div>
+
+    <div class="stage" id="lab-beat">
+      <h3>心跳脚印</h3>
+      <p class="say">第 2 课。心脏每跳一下，脚印亮一个。拖动速度，看走路怎么变成跑步。</p>
+      <svg id="beat" viewBox="0 0 480 170" aria-label="心跳和脚印"></svg>
+      <div class="ctrl">
+        <button class="btn go" id="btPlay">开始走</button>
+        <label for="btBpm">速度 <input type="range" id="btBpm" min="50" max="180" value="76"></label>
+      </div>
+      <p class="readout" id="btRead"></p>
+    </div>
+
+    <div class="stage" id="lab-pizza">
+      <h3>节奏披萨</h3>
+      <p class="say">第 3 课。一张披萨是一小节 4 拍。切成几片，指针转一圈就拍几下。低音“咚”是不变的 4 拍。</p>
+      <div class="split">
+        <svg id="pizza" viewBox="0 0 240 240" aria-label="节奏披萨"></svg>
+        <div>
+          <div class="ctrl" id="pzN">
+            <button class="btn" data-n="1" aria-pressed="false">切 1 片</button>
+            <button class="btn" data-n="2" aria-pressed="false">切 2 片</button>
+            <button class="btn" data-n="4" aria-pressed="true">切 4 片</button>
+            <button class="btn" data-n="8" aria-pressed="false">切 8 片</button>
+          </div>
+          <p class="readout" id="pzRead" style="margin-top:12px"></p>
+          <button class="btn go" id="pzPlay" style="margin-top:8px">开转</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" id="lab-stair">
+      <h3>音阶楼梯</h3>
+      <p class="say">第 4、5 课。台阶有高有矮：高的是全音，矮的是半音。换一种排法，味道就变了。后三个按钮是五声音阶的三种民族调式，同样五个音，从不同的音出发。点台阶也能出声。</p>
+      <svg id="stair" viewBox="0 0 480 300" aria-label="音阶楼梯"></svg>
+      <div class="ctrl" id="stMode">
+        <button class="btn" data-m="major" aria-pressed="true">大调</button>
+        <button class="btn" data-m="minor" aria-pressed="false">小调</button>
+        <button class="btn" data-m="penta" aria-pressed="false">宫调式</button>
+        <button class="btn" data-m="zhi" aria-pressed="false">徵调式</button>
+        <button class="btn" data-m="yu" aria-pressed="false">羽调式</button>
+        <button class="btn" id="stMono" aria-pressed="false">去色挑战</button>
+        <button class="btn go" id="stGo">上楼梯</button>
+      </div>
+      <div class="ctrl" id="stGuess"></div>
+      <p class="readout" id="stRead"></p>
+    </div>
+
+    <div class="stage" id="lab-coaster">
+      <h3>旋律过山车</h3>
+      <p class="say">第 6 课。音越高，轨道越高；音越长，轨道越长。挨着走叫级进，一下跳远叫跳进。</p>
+      <svg id="coaster" viewBox="0 0 480 200" aria-label="旋律线"></svg>
+      <div class="ctrl" id="coSongs">
+        <button class="btn" data-s="tw" aria-pressed="true">小星星</button>
+        <button class="btn" data-s="ode" aria-pressed="false">欢乐颂</button>
+        <button class="btn" data-s="tiger" aria-pressed="false">两只老虎</button>
+        <button class="btn" data-s="jasmine" aria-pressed="false">茉莉花</button>
+        <button class="btn" data-s="kangding" aria-pressed="false">康定情歌</button>
+        <button class="btn" data-s="arirang" aria-pressed="false">阿里郎</button>
+        <button class="btn go" id="coPlay">发车</button>
+      </div>
+      <p class="readout" id="coRead"></p>
+    </div>
+
+    <div class="stage" id="lab-interval">
+      <h3>两条波的握手</h3>
+      <p class="say">第 7 课。两个音就是两条波。波峰经常对上的，听起来融洽；老是对不上的，听起来打架。下面那条是两条波加在一起的样子。</p>
+      <canvas id="ival" aria-label="两条声波和它们的合成"></canvas>
+      <div class="ctrl" id="ivBtns">
+        <button class="btn" data-i="12" aria-pressed="false">八度</button>
+        <button class="btn" data-i="7" aria-pressed="true">纯五度</button>
+        <button class="btn" data-i="4" aria-pressed="false">大三度</button>
+        <button class="btn" data-i="6" aria-pressed="false">三全音</button>
+        <button class="btn" data-i="1" aria-pressed="false">小二度</button>
+        <label for="ivDist">距离 <input type="range" id="ivDist" min="1" max="12" value="7"></label>
+      </div>
+      <div class="ctrl" id="ivGuess"></div>
+      <p class="readout" id="ivRead"></p>
+    </div>
+
+    <div class="stage" id="lab-chord">
+      <h3>和弦表情脸</h3>
+      <p class="say">第 8 课。三个音叠在一起会有表情。只挪动一个键，脸色就变。</p>
+      <div class="split">
+        <svg id="face" viewBox="0 0 200 200" aria-label="和弦表情"></svg>
+        <div>
+          <svg id="keys" viewBox="0 0 280 120" aria-label="一个八度的琴键"></svg>
+          <div class="ctrl" id="chBtns" style="margin-top:12px">
+            <button class="btn" data-c="maj" aria-pressed="true">大三和弦</button>
+            <button class="btn" data-c="min" aria-pressed="false">小三和弦</button>
+            <button class="btn" data-c="dim" aria-pressed="false">减三和弦</button>
+            <button class="btn" data-c="aug" aria-pressed="false">增三和弦</button>
+          </div>
+          <div class="ctrl" id="chGuess" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <p class="readout" id="chRead"></p>
+    </div>
+
+    <div class="stage" id="lab-loop">
+      <h3>四和弦转盘</h3>
+      <p class="say">第 9 课。四个和弦转圈，数不清的流行歌都在这个圈上。换个出发顺序，气氛就不同。</p>
+      <div class="split">
+        <svg id="wheel" viewBox="0 0 240 240" aria-label="和弦转盘"></svg>
+        <div>
+          <div class="ctrl" id="lpOrd">
+            <button class="btn" data-o="0,1,2,3" aria-pressed="true">阳光 1-5-6-4</button>
+            <button class="btn" data-o="2,3,0,1" aria-pressed="false">抒情 6-4-1-5</button>
+            <button class="btn" data-o="0,2,3,1" aria-pressed="false">怀旧 1-6-4-5</button>
+          </div>
+          <p class="readout" id="lpRead" style="margin-top:12px"></p>
+          <div class="ctrl" style="margin-top:8px">
+            <button class="btn go" id="lpPlay">开转</button>
+            <label for="lpBpm">速度 <input type="range" id="lpBpm" min="60" max="140" value="104"></label>
+          </div>
+        </div>
+      </div>
+      <div class="ctrl" id="lpTune">
+        <button class="btn" data-t="" aria-pressed="true">只要伴奏</button>
+        <button class="btn" data-t="0" aria-pressed="false">早安歌</button>
+        <button class="btn" data-t="1" aria-pressed="false">跳跳歌</button>
+        <button class="btn" data-t="2" aria-pressed="false">晚安歌</button>
+      </div>
+      <div class="sing" id="lpSing"></div>
+      <details class="songs">
+        <summary>老师备课：能套上转盘的现成歌曲</summary>
+        <ul>
+          <li><b>阳光 1-5-6-4</b>：Waka Waka（2010 年世界杯歌曲）、When Can I See You Again?（电影《无敌破坏王》）、With or Without You、Someone Like You</li>
+          <li><b>抒情 6-4-1-5</b>：Faded、Alone（Alan Walker）、Rewrite the Stars（电影《马戏之王》）、River Flows in You（钢琴曲，用“啦”哼）</li>
+          <li><b>怀旧 1-6-4-5</b>：Baby（Justin Bieber）、Stand by Me、Ripped Pants（《海绵宝宝》插曲）、Eyes on Me（王菲）</li>
+        </ul>
+        <p>出处是维基百科 <a href="https://en.wikipedia.org/wiki/I%E2%80%93V%E2%80%93vi%E2%80%93IV_progression">1-5-6-4</a> 和 <a href="https://en.wikipedia.org/wiki/%2750s_progression">1-6-4-5</a> 两个词条的歌曲列表，没有逐首对谱。转盘固定在 C 调、每个和弦四拍；原曲的调、速度和换和弦的快慢可能不同，有的歌也只有一部分能套。课前请先跟着转盘唱一遍，再挑 5 首。</p>
+        <p>中文歌暂时没有查到可靠的和弦出处，所以没列。《小苹果》和《老男孩》查到的吉他谱里还有别的和弦，副歌不能直接套。</p>
+      </details>
+    </div>
+
+    <div class="stage" id="lab-layers">
+      <h3>乐队叠叠乐</h3>
+      <p class="say">第 10 课。一首歌是好几层叠起来的。一层一层打开，听听每一层在干什么。</p>
+      <div class="roll" id="lyGrid"></div>
+      <div class="ctrl" id="lyBtns">
+        <button class="btn" data-l="0" aria-pressed="true">鼓</button>
+        <button class="btn" data-l="1" aria-pressed="false">贝斯</button>
+        <button class="btn" data-l="2" aria-pressed="false">和声</button>
+        <button class="btn" data-l="3" aria-pressed="false">旋律</button>
+        <button class="btn go" id="lyPlay">播放</button>
+      </div>
+      <div class="ctrl" id="lyGuess"></div>
+      <p class="readout" id="lyRead"></p>
+    </div>
+
+    <div class="stage" id="lab-form">
+      <h3>曲式积木</h3>
+      <p class="say">第 11 课。一样的段落涂一样的颜色。重复让人记住，对比让人不腻。点一块积木可以单听那一段。</p>
+      <div class="blocks" id="fmBlocks"></div>
+      <div class="ctrl" id="fmSongs">
+        <button class="btn" data-s="tw" aria-pressed="true">小星星</button>
+        <button class="btn" data-s="ode" aria-pressed="false">欢乐颂</button>
+        <button class="btn go" id="fmPlay">播放全曲</button>
+      </div>
+      <p class="readout" id="fmRead"></p>
+    </div>
+
+    <div class="stage wide" id="lab-game">
+      <h3>拍子接接乐</h3>
+      <p class="say">第 3 课的课堂游戏。小音符滑到黄线时按下“拍”，或者按空格键。红色大个的是四分音符，一拍一个；蓝色小个的是八分音符，一拍两个。</p>
+      <canvas id="game" style="height:220px" aria-label="节奏游戏"></canvas>
+      <div class="ctrl">
+        <button class="btn go" id="gmStart">开始一局</button>
+        <button class="btn" id="gmHit">拍</button>
+        <button class="btn" id="gmCal">校准音箱延迟</button>
+      </div>
+      <p class="readout" id="gmRead">一局 8 小节，大约 25 秒。先听四拍预备。用蓝牙音箱或觉得总是对不准，先点“校准音箱延迟”。</p>
+    </div>
+
+    <div class="stage wide" id="lab-studio">
+      <h3>我的第一首歌</h3>
+      <p class="say">第 12 课的写歌工作台。前面学的都在这里：五声旋律、四个和弦、鼓和贝斯、曲式积木。写好 A、B 两段旋律，排好顺序，就是一首完整的歌。一格是一拍，四拍换一个和弦。几组轮流用一台设备时，每组点“新的一首”，起个组名，各写各的。这台设备的浏览器会记住每一首。要交作业或换设备，复制作品代码发给对方，对方粘贴后点载入，会多出一首，不会盖掉原来的。<span class="dl">也可以把整首歌下载成音频文件带走。</span></p>
+      <div class="ctrl">
+        <label for="sdWork">作品 <select class="pick" id="sdWork"></select></label>
+        <label for="sdName">名字 <input class="code" id="sdName" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="比如 第 3 组"></label>
+        <button class="btn" id="sdNew">新的一首</button>
+        <button class="btn" id="sdDel">删掉这首</button>
+      </div>
+      <div class="ctrl" id="sdForm"><span>曲式</span></div>
+      <div class="ctrl" id="sdEdit"><span>正在编辑</span>
+        <button class="btn" data-p="A" aria-pressed="true">A 段</button>
+        <button class="btn" data-p="B" aria-pressed="false">B 段</button>
+        <button class="btn" id="sdClear">清空这一段</button>
+      </div>
+      <div class="sgrid" id="sdGrid"></div>
+      <div class="ctrl">
+        <button class="btn go" id="sdPlay">播放整首</button>
+        <button class="btn" id="sdDrum" aria-pressed="true">鼓</button>
+        <button class="btn" id="sdBand" aria-pressed="true">贝斯与和声</button>
+        <label for="sdBpm">速度 <input type="range" id="sdBpm" min="80" max="140" value="104"></label>
+      </div>
+      <div class="ctrl">
+        <button class="btn" id="sdCopy">复制作品代码</button>
+        <button class="btn" id="sdCopyAll">复制全部作品</button>
+        <input class="code" id="sdCode" type="text" autocomplete="off" spellcheck="false" aria-label="作品代码" placeholder="粘贴作品代码，可以一次贴好几首">
+        <button class="btn" id="sdLoad">载入</button>
+        <button class="btn dl" id="sdWav">下载成音频</button>
+      </div>
+      <p class="readout" id="sdRead"></p>
+    </div>
+
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">节奏</span>
+  <h2>一节课的 45 分钟</h2>
+  <p class="intro">每节课用同一个六段式。学生很快熟悉流程，注意力就留给内容。最长的一段留给玩，不留给讲。</p>
+  <div class="clock" aria-hidden="true">
+    <div style="flex:3;--k:var(--tomato)">3</div>
+    <div style="flex:8;--k:var(--cobalt)">8</div>
+    <div style="flex:7;--k:var(--mint)">7</div>
+    <div style="flex:12;--k:var(--sun);--t:var(--ink)">12</div>
+    <div style="flex:10;--k:var(--ink)">10</div>
+    <div style="flex:5;--k:#fff;--t:var(--ink)">5</div>
+  </div>
+  <ul class="legend">
+    <li style="--k:var(--tomato)"><b>钩子 · 3 分钟</b><span>一个声音谜题或一段反常的演示，不解释，先让人好奇。</span></li>
+    <li style="--k:var(--cobalt)"><b>看动画 · 8 分钟</b><span>大屏上玩当天的核心动画，学生喊指令，老师操作。</span></li>
+    <li style="--k:var(--mint)"><b>动身体 · 7 分钟</b><span>离开座位，用拍手、走步、手势把刚才看到的做出来。</span></li>
+    <li style="--k:var(--sun)"><b>玩游戏 · 12 分钟</b><span>分组对抗或接龙，规则里藏着当天的知识点。</span></li>
+    <li style="--k:var(--ink)"><b>做作品 · 10 分钟</b><span>两人一台设备，做出当天的小作品。</span></li>
+    <li style="--k:#fff"><b>秀一下 · 5 分钟</b><span>挑三组播放，全班鼓掌，发当天的徽章。</span></li>
+  </ul>
+  <div class="stage" id="timer" style="margin-top:28px">
+    <h3>课堂计时条</h3>
+    <p class="say">先选今天上哪一课，再点开始。每一段时间到了会响两声提示，然后自动进入下一段。提前做完就点“跳到下一段”，没做完就点“多给 1 分钟”，刚跳过去也能退回来。它按真实时间走，切到别的样机再回来也不会乱。样机开大屏时，标题旁边会显示这一段还剩多久，最后一分钟变成黄色。换了课长，下面教案里的分钟数会跟着变。不小心刷新了页面也会接着走。计时的时候会尽量不让屏幕自动熄灭。</p>
+    <div class="ctrl">
+      <label for="tmLes">今天上 <select class="pick" id="tmLes" style="max-width:15em"></select></label>
+      <button class="btn" id="tmDemo">大屏打开这一课的动画</button>
+    </div>
+    <div class="tbar" id="tmBar"></div>
+    <p class="readout" id="tmRead" style="font-size:19px"></p>
+    <div class="ctrl">
+      <button class="btn go" id="tmGo">开始上课</button>
+      <button class="btn" id="tmNext">跳到下一段</button>
+      <button class="btn" id="tmMore">多给 1 分钟</button>
+      <button class="btn" id="tmReset">重来</button>
+      <label for="tmLen">课长 <select class="pick" id="tmLen"><option value="30">30 分钟</option><option value="45">45 分钟</option><option value="60">60 分钟</option></select></label>
+    </div>
+    <details id="tmHow"><summary>这一段怎么做（老师看，投屏时别展开）</summary><p></p></details>
+    <details id="tmRec" hidden><summary>课后记录（自动记下每段用了几分钟）</summary>
+      <div id="tmRows"></div>
+      <input class="code" id="tmNote" type="text" maxlength="200" autocomplete="off" aria-label="备注" placeholder="备注：比如人数、年龄、哪里要改">
+      <div class="ctrl"><button class="btn" id="tmCopy">复制这一课的记录</button><button class="btn" id="tmCopyAll">复制全部记录</button></div>
+      <p class="readout" id="tmSaid" style="white-space:pre-line"></p>
+    </details>
+  </div>
+</div></section>
+
+<section id="sec-plans"><div class="wrap">
+  <span class="eyebrow">教案</span>
+  <h2>逐课教案</h2>
+  <p class="intro">每一课按六段式写到可以照着上的程度：做什么、说什么、最容易在哪里翻车。点标题展开。</p>
+  <p class="local" style="margin-top:16px"><button class="btn" id="plPrint">打印全部教案</button></p>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">适配</span>
+  <h2>学员不同，怎么改</h2>
+  <p class="intro">整套方案默认按 8 到 12 岁设计。换一批学员，内容不用重做，改的是课时、活动密度和动力来源。课时数字来自音乐教学机构的经验建议，没有找到研究层面的统一标准。</p>
+  <div class="tablebox" style="margin-top:22px"><table>
+    <tr><th>学员</th><th>一节课多长</th><th>课次</th><th>要改的地方</th></tr>
+    <tr><td><b>4 到 7 岁</b></td><td>25 到 30 分钟。每个活动 3 到 5 分钟，一节课至少换 6 个活动</td><td>每课拆成两次，共 24 次</td><td>不出现书面术语，只用比喻的名字。和弦只玩表情脸，四和弦由老师伴奏。作品改成全班合作一件。去色挑战不做。</td></tr>
+    <tr><td><b>8 到 12 岁</b><br><small>默认</small></td><td>45 分钟，六段式</td><td>12 次</td><td>按本页原样上。</td></tr>
+    <tr><td><b>成人</b></td><td>45 到 60 分钟，或拆成线上自学加每周一次碰头</td><td>12 次，可压缩到 8 次</td><td>例子换成学员自己点的歌。四和弦提前到第 4 课之后，让人尽早能伴奏一首歌。身体律动改成坐着拍手点脚，不强制。不布置硬性练习，每课留一个 5 分钟就能玩的小任务。徽章仪式可以去掉，作品保留。</td></tr>
+  </table></div>
+  <p class="note">成人这一栏的依据：检索到的研究里，成人学习者最常提到的障碍是时间不够，而且反感被规定练习；实践文章强调要让成人初学者尽早从简单的事里获得成就感。这些研究样本都很小。</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">测评</span>
+  <h2>三分钟听力小测</h2>
+  <p class="intro">开课前测一次，结课后再测一次，看耳朵有没有变化。12 道题都是“听两段声音再比较”，学术界的音乐能力测验大多也用这种题型。</p>
+  <p class="note">这是自制的小测，没有经过效度检验，也没有常模。检索中没有找到既简短、又有现行儿童常模、又适合课堂的现成测验。所以它只适合拿同一批学员的前后成绩做对比，不能用来判断谁有没有天赋。</p>
+  <div class="stage" id="quiz" style="max-width:720px;margin-top:26px">
+    <h3>听力小测</h3>
+    <p class="say">音高、节奏、旋律各 4 题，每次出题都不一样。全班一起做时，学生把答案写在纸上，老师点任意选项，屏幕会显示正确答案。</p>
+    <p class="readout" id="qzQ" style="font-size:19px"></p>
+    <div class="ctrl">
+      <button class="btn go" id="qzStart">开始小测</button>
+      <button class="btn" id="qzAgain" hidden>再听一遍</button>
+      <button class="btn" id="qzA" hidden></button>
+      <button class="btn" id="qzB" hidden></button>
+    </div>
+    <div id="qzRes"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">落地</span>
+  <h2>六周做出来</h2>
+  <div class="two">
+    <div>
+      <h3>制作排期</h3>
+      <ol class="steps">
+        <li><b>第 1 周</b><span>确定学员年龄和班级人数，用本页的样机试讲第 1 课，记下哪一段有人走神。</span></li>
+        <li><b>第 2 到 3 周</b><span>做完单元一、二的 6 个动画和游戏规则卡。</span></li>
+        <li><b>第 4 周</b><span>小班试课 3 次，按现场反应删掉冷场的环节。</span></li>
+        <li><b>第 5 到 6 周</b><span>做完单元三、四，加上 12 枚徽章和结课发布会流程。</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3>需要准备的东西</h3>
+      <ul class="plain">
+        <li>大屏或投影，一个音量够的音箱。苹果手机和平板没声音时，先看静音模式有没有关掉</li>
+        <li>手机或平板，两人一台即可</li>
+        <li>零成本打击乐：拍手、跺脚、塑料杯、装了米的瓶子</li>
+        <li>打印的课堂道具包，共 11 页：节奏卡片、音阶地贴、红绿举牌、曲式积木、12 枚徽章、课堂观察表、听力小测登记表、12 张游戏规则卡<span class="local">。<a href="课堂道具包.pdf" style="color:var(--cobalt)">打开道具包</a></span></li>
+        <li>可选：一台电子琴，或一套按音高上色的音筒</li>
+      </ul>
+      <h3 style="margin-top:24px">怎么评价</h3>
+      <ul class="plain">
+        <li>不打分。每课一枚徽章，交出作品就能拿，徽章名写在每课教案的标题上。徽章只做记录，不拿它当主要动力</li>
+        <li>从第 10 课起，每课打开一次音阶楼梯的去色挑战，确认学生靠的是高低而不是颜色</li>
+        <li>老师只记录两件事：谁没出声，哪一段冷场。课堂计时条里的“课后记录”会自动记下每段用了几分钟，冷场的点一下就行</li>
+        <li>第 1 课之前和第 12 课之后各做一次听力小测，比较全班平均分</li>
+        <li>第 12 课的发布会就是结课考核</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">音符颜色全页统一。do 红、re 橙、mi 黄、fa 绿、sol 青沿用了彩色音筒的配色，la 紫、si 粉是本页自定的。</div></footer>
+
+<script>
+/* ---------- 声音工具 ---------- */
+const COL=['#e8352e','#f0652a','#f58a1f','#f7b21b','#f2c70f','#8cc63f','#3bb05a','#17a89a','#2a86d1','#6b55c9','#a04fc0','#e056a0'];
+const inkOn=i=>[2,3,4,5].includes(i)?'#1a1a3d':'#fff';   // 橙黄绿底上白字看不清，用深色字
+const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const $=id=>document.getElementById(id);
+try{if(window.self!==window.top)document.body.classList.add('framed')}catch(e){document.body.classList.add('framed')}
+let ac=null;
+function audio(){
+  try{
+    if(!ac){
+      // 告诉苹果设备这是在放音乐，侧边静音开关拨着也能出声（iOS 16.4 以后支持，别的浏览器没有这个接口）
+      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+      ac=new (window.AudioContext||window.webkitAudioContext)();
+    }
+    if(ac.state!=='running') ac.resume();   // iPad 来电话或切走后会变成 interrupted
+  }catch(e){ac=null}
+  return ac;
+}
+// 手指一碰页面就先把音频设备叫醒，减少第一次播放的等待
+// 来电话、锁屏之后声音会被系统停住，所以每次碰屏幕都检查一下
+['pointerdown','click'].forEach(t=>addEventListener(t,()=>audio(),true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac)audio()});
+// 所有短音都走 bus。hush 让还没放完的音立刻收声
+let bus=null,lim=null;
+// 很多音叠在一起会超过音箱上限，变成破音。音量在 0.8 以下原样通过，再大就慢慢压住，不超过 1
+function limiter(){
+  const pre=ac.createGain(),sh=ac.createWaveShaper(),N=4097,c=new Float32Array(N);pre.gain.value=1/3;
+  for(let i=0;i<N;i++){const x=(i/(N-1)*2-1)*3,a=Math.abs(x);c[i]=a<=.8?x:Math.sign(x)*(.8+.2*Math.tanh((a-.8)/.2))}
+  sh.curve=c;pre.connect(sh);sh.connect(ac.destination);return pre;
+}
+function out(){if(!lim)lim=limiter();if(!bus){bus=ac.createGain();bus.connect(lim)}return bus}
+function hush(){if(!bus)return;const b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.015);setTimeout(()=>b.disconnect(),200)}
+// 同一时间只让一个样机出声：谁要开始，先登记自己的停止函数，上一个会被停掉
+let soloStop=null;
+function solo(stop){if(soloStop&&soloStop!==stop){soloStop();hush()}soloStop=stop}
+// 不累积误差的节拍器：按应到的时刻排下一拍，不按实际触发的时刻排。gap() 返回到下一拍的毫秒数
+function metro(gap,fn){
+  let next=0,id=0,dead=false,ran=false;const born=performance.now();
+  (function go(){if(dead)return;
+    // 刚打开页面时音频设备还没启动，时钟停在 0，先等它走起来，最多等 1.5 秒
+    if(!next&&ac&&ac.currentTime===0&&performance.now()-born<1500){id=setTimeout(go,10);return}
+    // 放到一半声音被系统停住：原地等着，不然积压的音会在恢复时一起响
+    if(ac&&ac.state==='running')ran=true;else if(ran&&ac){audio();next=0;id=setTimeout(go,100);return}
+    fn();if(dead)return;
+    if(!next)next=performance.now();
+    const now=performance.now();next+=gap();if(next<now-250)next=now;
+    id=setTimeout(go,Math.max(0,next-now))})();
+  return()=>{dead=true;clearTimeout(id)};
+}
+function tone(f,when=0,dur=.45,type='triangle',vol=.22){
+  const a=audio(); if(!a) return;
+  const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(out());o.start(t);o.stop(t+dur+.05);
+}
+function clap(vol=.5){
+  const a=audio(); if(!a) return;
+  const n=Math.floor(a.sampleRate*.08),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+  s.buffer=buf;f.type='bandpass';f.frequency.value=1800;g.gain.value=vol;
+  s.connect(f);f.connect(g);g.connect(out());s.start();
+}
+const pop=el=>{try{el.animate([{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})}catch(e){}};
+function pressGroup(box,btn){box.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
+const svgEl=(tag,attrs={},text)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e};
+
+// 写歌工作台准备好后填上这两个；studioTouched 在工作台内容被改动时叫一次
+let studioPut=()=>()=>{},studioTouched=null,studioName=()=>'';
+/* ---------- 猜一猜：电脑随机出题，大屏上不露答案 ---------- */
+// ask(简单题吗) 选题并藏起来；play() 放声音；show() 亮答案
+function guess(box,easyText,easyOn,{ask,play,show}){
+  const mk=t=>{const b=document.createElement('button');b.className='btn';b.textContent=t;box.appendChild(b);return b};
+  const go=mk('盲听出题'),re=mk('再听一遍'),open=mk('揭晓'),lab=document.createElement('label'),ck=document.createElement('input');
+  ck.type='checkbox';ck.checked=easyOn;ck.id=box.id+'Easy';lab.append(ck,easyText);box.appendChild(lab);
+  let hid=false;const set=v=>{hid=v;re.disabled=open.disabled=!v};set(false);
+  go.onclick=()=>{set(true);ask(ck.checked);set(true);play()};   // ask 里可能换调式，会顺带结束上一题，所以再设一次
+  re.onclick=()=>play();
+  open.onclick=()=>{set(false);show()};
+  return{get on(){return hid},end(){set(false)}};
+}
+
+/* ---------- 开场：五声音阶格子 ---------- */
+(function(){
+  const rows=[72,69,67,64,62,60],labs=['do','la','sol','mi','re','do'],S=8;
+  const on=rows.map(()=>Array(S).fill(false));
+  [[5,0],[3,1],[2,2],[1,3],[0,4],[1,5],[2,6],[3,7],[5,4]].forEach(([r,s])=>on[r][s]=true);
+  // 刷新不丢：第 5 课写的旋律，第 9、11 课还要用
+  const GK='yinyue-grid-v1';
+  try{const j=JSON.parse(localStorage.getItem(GK));if(Array.isArray(j)&&j.length===rows.length&&j.every(r=>Array.isArray(r)&&r.length===S))j.forEach((r,i)=>r.forEach((v,s)=>on[i][s]=!!v))}catch(e){}
+  const keep=()=>{if(studioTouched){studioTouched();studioTouched=null}try{localStorage.setItem(GK,JSON.stringify(on))}catch(e){}};
+  const grid=$('grid'),cells=rows.map(()=>[]);
+  rows.forEach((m,r)=>{
+    const l=document.createElement('span');l.className='lab';l.textContent=labs[r];grid.appendChild(l);
+    for(let s=0;s<S;s++){
+      const b=document.createElement('button');b.className='cell';
+      b.style.setProperty('--c',COL[m%12]);b.style.setProperty('--i',(r+s)%8);
+      b.setAttribute('aria-label',labs[r]+' 第'+(s+1)+'格');
+      b.onclick=()=>{on[r][s]=!on[r][s];drop();paint();keep();if(on[r][s]){tone(hz(m));pop(b)}};
+      grid.appendChild(b);cells[r][s]=b;
+    }
+  });
+  function paint(){rows.forEach((_,r)=>{for(let s=0;s<S;s++){cells[r][s].classList.toggle('on',on[r][s]);cells[r][s].setAttribute('aria-pressed',on[r][s])}})}
+  paint();
+  let timer=null,step=0;
+  function tick(){
+    rows.forEach((m,r)=>{for(let s=0;s<S;s++)cells[r][s].classList.toggle('now',s===step);
+      if(on[r][step]){tone(hz(m),0,.5);pop(cells[r][step])}});
+    step=(step+1)%S;
+  }
+  function stop(){if(timer)timer();timer=null;$('seqPlay').textContent='播放';cells.flat().forEach(c=>c.classList.remove('now'))}
+  $('seqPlay').onclick=()=>{if(timer){stop()}else{solo(stop);audio();step=0;$('seqPlay').textContent='停止';timer=metro(()=>30000/$('seqBpm').value,tick)}};
+  // 清空或随机会抹掉写好的旋律，先留一份。连点几次随机，留的还是最初手写的那份，直到再动手改格子
+  let kept=null;const hold=()=>{if(!kept&&on.flat().some(Boolean))kept=on.map(r=>r.slice());$('seqBack').hidden=!kept},drop=()=>{kept=null;$('seqBack').hidden=true};
+  $('seqBack').onclick=()=>{if(!kept)return;kept.forEach((r,i)=>r.forEach((v,s)=>on[i][s]=v));drop();paint();keep()};
+  $('seqClear').onclick=()=>{hold();on.forEach(r=>r.fill(false));paint();keep()};
+  // 送进写歌工作台：8 格变成 8 拍，重复一遍凑满 16 拍。会盖掉那一段原来的内容，所以留一次撤销
+  ['A','B'].forEach(p=>{let undo=null;const b=$('seqTo'+p),name=b.textContent;
+    b.onclick=()=>{const say=$('seqSay');say.hidden=false;
+      if(undo){undo();undo=null;b.textContent=name;say.textContent='已撤销，“'+studioName()+'”的 '+p+' 段恢复成原来的样子。';return}
+      if(!on.flat().some(Boolean)){say.textContent='格子还是空的，先放几个音符。';return}
+      const back=studioPut(p,on.map(r=>r.concat(r)));
+      undo=back;b.textContent='撤销 '+p+' 段';say.textContent='已存进“'+studioName()+'”的 '+p+' 段，8 格唱两遍，到页面下方的写歌工作台里听。再改动之后就不能撤销了。';
+      studioTouched=()=>{undo=null;b.textContent=name}}});
+  $('seqRand').onclick=()=>{hold();on.forEach(r=>r.fill(false));
+    for(let s=0;s<S;s++){if(Math.random()<.8)on[Math.floor(Math.random()*rows.length)][s]=true}
+    on[5][0]=true;paint();keep();if(!timer)$('seqPlay').click()};
+})();
+
+/* ---------- 课程地图 ---------- */
+(function(){
+  const units=[
+   {c:'var(--tomato)',name:'声音游乐场',goal:'听见声音的三个属性，身体里装进稳定的拍子。',ls:[
+    ['声音长什么样','音高、音量、音色','声音橡皮筋：波形变密、变胖、变形状','声音盲盒：蒙眼猜是什么在响','用三种音色给自己的名字配音','lab-wave'],
+    ['心跳与脚步','稳定拍、速度','心跳脚印：心脏跳一下，脚印亮一个，加速就变成跑','红绿灯：音乐一停全员定住','测出自己的心跳速度，跟拍一首歌','lab-beat'],
+    ['节奏披萨店','全、二分、四分、八分音符','节奏披萨：切几片就拍几下','点餐接龙：老师点单，学生拍出来','一张 4 小节的节奏菜单','lab-pizza']]},
+   {c:'var(--cobalt)',name:'旋律登山队',goal:'知道音有高低远近，能唱准、能画出一条旋律。',ls:[
+    ['音阶楼梯','do re mi，全音和半音','音阶楼梯：小球一级一级往上跳','听音跳台阶：听到哪个音就站到哪一级','边唱边做手势，走完一遍大调音阶','lab-stair'],
+    ['五个音的中国风','五声音阶，宫商角徵羽','抽掉两级台阶，剩下的怎么走都顺；换个出发点就是宫、徵、羽三种调式','黑键接龙：每人即兴两拍，不许停','一段 8 拍的五声旋律','lab-stair'],
+    ['旋律过山车','上行、下行、级进、跳进','熟悉的歌被画成一条起伏的轨道','你画我唱：一人画线，一人照着唱','把一首会唱的歌画成旋律线','lab-coaster']]},
+   {c:'var(--mint)',name:'和声调色盘',goal:'听出几个音叠在一起的颜色，会用四个和弦伴奏。',ls:[
+    ['两个音的距离','音程，协和与不协和','两条波的握手：波峰常对上就融洽，对不上就打架','好朋友还是冤家：听两个音举牌','找出自己最喜欢的 3 组音程','lab-interval'],
+    ['和弦表情包','大三和弦、小三和弦','和弦表情脸：挪一个键，脸色就变','晴天雨天：听和弦，站到教室对应一侧','给两张照片各配一个和弦','lab-chord'],
+    ['四个和弦走天下','C、G、Am、F 循环','和弦转盘：同一圈和弦套上不同的流行歌','和弦接歌：谁能在这一圈上接着唱','用四个和弦伴奏，唱一段副歌','lab-loop']]},
+   {c:'var(--ink)',name:'我的第一首歌',goal:'把前九课的作品拼起来，做成一首能播放的歌。',ls:[
+    ['乐器动物园','乐器家族，分层','叠叠乐：鼓、贝斯、和声、旋律一层层亮起','乐队拼图：听一层，猜是哪种乐器','一段鼓加贝斯加旋律的三层循环','lab-layers'],
+    ['曲式积木','主歌、副歌，重复与对比','一首歌被拆成彩色积木条','给熟歌贴积木：听到副歌就举红色','自己这首歌的结构图','lab-form'],
+    ['发布会','整合与展示','每个人的作品变成一段会动的画面回放','班级音乐节：互相颁奖','一首 30 秒的原创作品','lab-studio']]}
+  ];
+  const map=$('map');let n=0;
+  units.forEach((u,i)=>{
+    const d=document.createElement('div');d.className='unit';d.style.setProperty('--u',u.c);
+    d.innerHTML='<div class="unit-head"><span class="no">单元 '+(i+1)+'</span><h3>'+u.name+'</h3><p>'+u.goal+'</p></div><div class="lessons">'+
+      u.ls.map(l=>{n++;return '<article class="lesson"><h4><i>'+n+'</i>'+l[0]+'</h4><dl><dt>学什么</dt><dd>'+l[1]+'</dd><dt>动画</dt><dd>'+l[2]+'</dd><dt>游戏</dt><dd>'+l[3]+'</dd><dt>作品</dt><dd>'+l[4]+'</dd></dl>'+
+        (l[5]?'<button class="try" data-to="'+l[5]+'">试玩动画</button>':'')+'</article>'}).join('')+'</div>';
+    map.appendChild(d);
+  });
+  map.addEventListener('click',e=>{const b=e.target.closest('.try');if(b)$(b.dataset.to).scrollIntoView({behavior:'smooth',block:'center'})});
+})();
+
+/* ---------- 声音橡皮筋 ---------- */
+(function(){
+  const cv=$('wave'),g=cv.getContext('2d'),css=getComputedStyle(document.documentElement);
+  const ink=css.getPropertyValue('--ink').trim(),cob=css.getPropertyValue('--cobalt').trim(),line=css.getPropertyValue('--line').trim();
+  let type='sine',osc=null,gain=null,phase=0,raf=0;
+  const f=()=>+$('wFreq').value,v=()=>$('wVol').value/100;
+  // 同样的振幅，方波、锯齿波和高音听起来更响。按人耳的感觉压一压，免得把“换音色”“变高”听成“变响”
+  const loud=()=>v()*.25*{sine:1,square:.56,sawtooth:.84}[type]*Math.pow(330/f(),.4);
+  function shape(x){const p=((x/(2*Math.PI))%1+1)%1;return type==='sine'?Math.sin(x):type==='square'?(p<.5?1:-1):2*p-1}
+  function draw(){
+    const [w,h]=fitCanvas(cv,g);
+    g.strokeStyle=line;g.lineWidth=1.5;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();
+    const cyc=f()/110,amp=v()*h*.42;
+    g.strokeStyle=osc?cob:ink;g.lineWidth=4;g.lineJoin='round';g.beginPath();
+    for(let x=0;x<=w;x+=1){const y=h/2-shape(x/w*cyc*2*Math.PI+phase)*amp;x?g.lineTo(x,y):g.moveTo(x,y)}
+    g.stroke();
+  }
+  function loop(){phase-=.12;draw();raf=requestAnimationFrame(loop)}
+  function read(){
+    const m=Math.round(69+12*Math.log2(f()/440));
+    $('wRead').textContent='每秒振动 '+f()+' 次，接近 '+NAMES[m%12]+(Math.floor(m/12)-1)+'。音量 '+$('wVol').value+'%。';
+    if(osc){osc.frequency.setTargetAtTime(f(),ac.currentTime,.02);gain.gain.setTargetAtTime(loud(),ac.currentTime,.02)}
+    if(!osc)draw();
+  }
+  function stop(){if(osc){gain.gain.setTargetAtTime(0,ac.currentTime,.03);osc.stop(ac.currentTime+.15);osc=null}
+    cancelAnimationFrame(raf);$('waveOn').textContent='发声';$('waveOn').setAttribute('aria-pressed',false);draw()}
+  $('waveOn').onclick=()=>{
+    if(osc){stop();return}
+    solo(stop);const a=audio();if(!a)return;
+    osc=a.createOscillator();gain=a.createGain();osc.type=type;osc.frequency.value=f();gain.gain.value=0;
+    osc.connect(gain);gain.connect(a.destination);osc.start();gain.gain.setTargetAtTime(loud(),a.currentTime,.03);
+    $('waveOn').textContent='静音';$('waveOn').setAttribute('aria-pressed',true);loop();
+  };
+  $('wFreq').oninput=read;$('wVol').oninput=read;
+  $('wTypes').onclick=e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;pressGroup($('wTypes'),b);if(osc){osc.type=type;gain.gain.setTargetAtTime(loud(),ac.currentTime,.01)}else draw()};
+  addEventListener('resize',()=>{if(!osc)draw()});
+  read();
+})();
+
+/* ---------- 节奏披萨 ---------- */
+(function(){
+  const svg=$('pizza'),C=120,R=100,M=4*60/88*1000;
+  const info={1:'全音符：一片占满 4 拍，读作 ta-a-a-a',2:'二分音符：每片 2 拍，读作 ta-a',4:'四分音符：每片 1 拍，读作 ta',8:'八分音符：每片半拍，读作 ti-ti'};
+  let n=4,slices=[],hand,raf=0,t0=0,lastS=-1,lastB=-1;
+  const pt=a=>[C+R*Math.sin(a),C-R*Math.cos(a)];
+  function build(){
+    svg.textContent='';slices=[];
+    for(let i=0;i<n;i++){
+      let el;const fill=i%2?'#ffc928':'#ffdd6e';
+      if(n===1) el=svgEl('circle',{cx:C,cy:C,r:R,fill});
+      else{const [x0,y0]=pt(i/n*2*Math.PI),[x1,y1]=pt((i+1)/n*2*Math.PI);
+        el=svgEl('path',{d:`M${C} ${C}L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z`,fill})}
+      el.setAttribute('stroke','#1a1a3d');el.setAttribute('stroke-width',3);el.setAttribute('stroke-linejoin','round');
+      svg.appendChild(el);slices.push(el);
+    }
+    for(let b=0;b<4;b++){const [x,y]=pt(b/4*2*Math.PI);svg.appendChild(svgEl('text',{x:C+(x-C)*1.12,y:C+(y-C)*1.12+5,'text-anchor':'middle','font-size':13,'font-weight':700},b+1))}
+    hand=svgEl('line',{x1:C,y1:C,x2:C,y2:C-R+8,stroke:'#ff4b3e','stroke-width':6,'stroke-linecap':'round'});
+    svg.appendChild(hand);svg.appendChild(svgEl('circle',{cx:C,cy:C,r:9,fill:'#1a1a3d'}));
+    $('pzRead').textContent=info[n];
+  }
+  let waited=0;
+  function frame(now){
+    // 声音还没启动或被来电打断：停在 12 点方向等，好了从第一拍重新来。最多等 1.5 秒
+    if(ac&&ac.state!=='running'&&(waited=waited||now)&&now-waited<1500){audio();t0=now;lastS=lastB=-1;hand.removeAttribute('transform');raf=requestAnimationFrame(frame);return}
+    if(ac&&ac.state==='running')waited=0;
+    const ph=(Math.max(0,now-t0)%M)/M;
+    hand.setAttribute('transform',`rotate(${ph*360} ${C} ${C})`);
+    const b=Math.floor(ph*4),s=Math.floor(ph*n);
+    if(b!==lastB){lastB=b;tone(b?98:131,0,.12,'sine',.3)}
+    if(s!==lastS){lastS=s;clap();const el=slices[s];if(el){try{el.animate([{fill:'#ff4b3e'},{fill:el.getAttribute('fill')}],{duration:M/n*.8})}catch(e){}}}
+    raf=requestAnimationFrame(frame);
+  }
+  function restart(){t0=performance.now();lastS=lastB=-1}
+  function halt(){cancelAnimationFrame(raf);raf=0;$('pzPlay').textContent='开转';hand.removeAttribute('transform')}
+  $('pzPlay').onclick=()=>{
+    if(raf){halt();return}
+    solo(halt);audio();restart();$('pzPlay').textContent='停下';raf=requestAnimationFrame(frame);
+  };
+  $('pzN').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.n;pressGroup($('pzN'),b);build();restart()};
+  build();
+})();
+
+/* ---------- 音阶楼梯 ---------- */
+(function(){
+  const svg=$('stair'),W=480,BASE=262,U=16;
+  const modes={
+    major:{st:[2,2,1,2,2,2,1],lab:['do','re','mi','fa','sol','la','si','do'],num:['1','2','3','4','5','6','7','1'],say:'大调：全全半，全全全半。明亮、踏实，大多数儿歌都住在这里。'},
+    minor:{base:57,st:[2,1,2,2,1,2,2],lab:['la','si','do','re','mi','fa','sol','la'],num:['6','7','1','2','3','4','5','6'],say:'小调：半音的位置挪了，同样八级台阶，听起来变得忧伤。'},
+    penta:{st:[2,2,3,2,3],lab:['宫','商','角','徵','羽','宫'],num:['1','2','3','5','6','1'],say:'宫调式：抽掉两级，没有半音。宫商角徵羽，一听就是中国风。'},
+    zhi:{base:55,st:[2,3,2,2,3],lab:['徵','羽','宫','商','角','徵'],num:['5','6','1','2','3','5'],say:'徵调式：还是那五个音，改从 sol 出发再回到 sol。明亮里带一点悠长，汉族民歌里很常见。'},
+    yu:{base:57,st:[3,2,2,3,2],lab:['羽','宫','商','角','徵','羽'],num:['6','1','2','3','5','6'],say:'羽调式：改从 la 出发。五个音没变，味道却柔和，带一点忧伤。'}
+  };
+  let mode='major',mono=false,tops=[],xs=[],midis=[],ball,run=0;
+  function build(){
+    gs.end();run++;svg.textContent='';tops=[];xs=[];midis=[];
+    const m=modes[mode],cnt=m.st.length+1,w=W/cnt;let cum=0;
+    for(let i=0;i<cnt;i++){
+      const top=BASE-28-cum*U,x=i*w,midi=(m.base||60)+cum;
+      const r=svgEl('rect',{x:x+2,y:top,width:w-4,height:BASE-top+26,rx:6,fill:mono?'#8d92b8':COL[midi%12],stroke:'#1a1a3d','stroke-width':2.5,class:'key',tabindex:0,role:'button','aria-label':m.lab[i]});
+      const hit=()=>{tone(hz(midi),0,.6);pop2(r)};
+      r.addEventListener('click',hit);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}});
+      svg.appendChild(r);
+      svg.appendChild(svgEl('text',{x:x+w/2,y:BASE+16,'text-anchor':'middle','font-size':15,'font-weight':700,'pointer-events':'none',style:'fill:'+(mono?'#fff':inkOn(midi%12))},m.lab[i]));
+      svg.appendChild(svgEl('text',{x:x+w/2,y:top+20,'text-anchor':'middle','font-size':15,'font-weight':700,'pointer-events':'none',style:'fill:'+(mono?'#fff':inkOn(midi%12))},m.num[i]));
+      if(i<m.st.length){const s=m.st[i];
+        svg.appendChild(svgEl('text',{x:x+w,y:top-s*U-28,'text-anchor':'middle','font-size':13,'font-weight':700,style:s===1?'fill:#ff4b3e':''},s===1?'半':s===2?'全':'一个半'))}
+      tops.push(top);xs.push(x+w/2);midis.push(midi);r._i=i;
+      cum+=m.st[i]||0;
+    }
+    ball=svgEl('circle',{cx:xs[0],cy:tops[0]-12,r:11,fill:'#fff',stroke:'#1a1a3d','stroke-width':3,'pointer-events':'none'});
+    svg.appendChild(ball);
+    $('stRead').textContent=mono?'颜色关掉了。只看台阶的高低，你还认得出每个音吗？':m.say;
+  }
+  function pop2(r){try{r.animate([{opacity:.55},{opacity:1}],{duration:300})}catch(e){}}
+  const halt=()=>{run++};
+  $('stGo').onclick=()=>{
+    solo(halt);audio();if(gs.on)build();const id=++run,D=380;let i=0,t0=performance.now();
+    tone(hz(midis[0]),0,.5);
+    (function f(now){
+      if(id!==run)return;
+      const p=Math.min((now-t0)/D,1);
+      if(i<xs.length-1){
+        const x=xs[i]+(xs[i+1]-xs[i])*p,y0=tops[i]-12,y1=tops[i+1]-12;
+        ball.setAttribute('cx',x);ball.setAttribute('cy',y0+(y1-y0)*p-Math.sin(p*Math.PI)*34);
+        if(p>=1){i++;t0=now;tone(hz(midis[i]),0,i===xs.length-1?1:.5)}
+        requestAnimationFrame(f);
+      }
+    })(t0);
+  };
+  // 盲听：先放第一级当参照，再放要找的那一级。没有参照，单听一个音谁也猜不出是第几级
+  let secret=0;
+  const gs=guess($('stGuess'),'只出大调的 do、mi、sol',true,{
+    ask(easy){
+      if(easy&&mode!=='major')$('stMode').querySelector('[data-m=major]').click();
+      const a=easy?[0,2,4]:midis.map((_,i)=>i);secret=a[Math.floor(Math.random()*a.length)];
+      run++;ball.setAttribute('opacity',0);$('stRead').textContent='先响的是 '+modes[mode].lab[0]+'，后响的那个音在第几级？'},
+    play(){solo(halt);hush();tone(hz(midis[0]),0,.6);tone(hz(midis[secret]),.9,1.1)},
+    show(){ball.setAttribute('opacity',1);ball.setAttribute('cx',xs[secret]);ball.setAttribute('cy',tops[secret]-12);
+      $('stRead').textContent='是 '+modes[mode].lab[secret]+'，第 '+(secret+1)+' 级。';tone(hz(midis[secret]),0,.8)}});
+  $('stMono').onclick=()=>{mono=!mono;$('stMono').setAttribute('aria-pressed',mono);build()};
+  $('stMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;
+    $('stMode').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));build()};
+  build();
+})();
+
+/* ---------- 和弦表情脸 ---------- */
+(function(){
+  const chords={
+    maj:{n:[0,4,7],bg:'#ffc928',mouth:'M68 118 Q100 152 132 118',brow:[[58,62,82,58],[118,58,142,62]],say:'大三和弦 do-mi-sol：晴天，开心，稳稳的。'},
+    min:{n:[0,3,7],bg:'#8fb4ff',mouth:'M70 134 Q100 110 130 134',brow:[[58,56,82,64],[118,64,142,56]],say:'小三和弦：只把中间的 mi 降半音，天就阴了。'},
+    dim:{n:[0,3,6],bg:'#ff8a80',mouth:'M68 126 L84 116 L100 130 L116 116 L132 126',brow:[[58,66,82,54],[118,54,142,66]],say:'减三和弦：上面的音也降半音，紧张，像恐怖片要出事。'},
+    aug:{n:[0,4,8],bg:'#c9a6f5',mouth:'M86 124 Q100 104 114 124 Q100 146 86 124',brow:[[58,52,82,52],[118,52,142,52]],say:'增三和弦：上面的音升半音，悬在半空，像梦境或魔法。'}
+  };
+  const face=$('face'),keys=$('keys');
+  const head=svgEl('circle',{cx:100,cy:100,r:84,stroke:'#1a1a3d','stroke-width':5});
+  const mouth=svgEl('path',{fill:'none',stroke:'#1a1a3d','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const brows=[svgEl('line',{stroke:'#1a1a3d','stroke-width':5,'stroke-linecap':'round'}),svgEl('line',{stroke:'#1a1a3d','stroke-width':5,'stroke-linecap':'round'})];
+  face.append(head,svgEl('circle',{cx:72,cy:82,r:9,fill:'#1a1a3d'}),svgEl('circle',{cx:128,cy:82,r:9,fill:'#1a1a3d'}),mouth,...brows);
+  head.style.transition='fill .3s';
+  const keyEls=[],white=[0,2,4,5,7,9,11],black=[[1,0],[3,1],[6,3],[8,4],[10,5]],kw=40;
+  white.forEach((s,i)=>{const r=svgEl('rect',{x:i*kw+1.5,y:1.5,width:kw-3,height:115,rx:5,stroke:'#1a1a3d','stroke-width':2.5,class:'key'});keys.appendChild(r);keyEls[s]=r});
+  black.forEach(([s,i])=>{const r=svgEl('rect',{x:(i+1)*kw-13,y:1.5,width:26,height:70,rx:4,stroke:'#1a1a3d','stroke-width':2.5,class:'key'});keys.appendChild(r);keyEls[s]=r});
+  keyEls.forEach((r,s)=>{r.dataset.base=white.includes(s)?'#ffffff':'#1a1a3d';r.addEventListener('click',()=>tone(hz(60+s),0,.6))});
+  function show(k,play){
+    const c=chords[k];head.setAttribute('fill',c.bg);mouth.setAttribute('d',c.mouth);
+    brows.forEach((b,i)=>['x1','y1','x2','y2'].forEach((a,j)=>b.setAttribute(a,c.brow[i][j])));
+    keyEls.forEach((r,s)=>r.setAttribute('fill',c.n.includes(s)?COL[s]:r.dataset.base));
+    $('chRead').textContent=c.say;
+    if(play)ring(k);
+  }
+  function ring(k){const c=chords[k];solo(hush);hush();c.n.forEach((s,i)=>tone(hz(60+s),i*.16,.5));c.n.forEach(s=>tone(hz(60+s),.62,1.4,'triangle',.16));pop(head)}
+  head.style.transformOrigin='100px 100px';
+  $('chBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;gs.end();pressGroup($('chBtns'),b);show(b.dataset.c,true)};
+  // 出题时脸变成没表情的灰脸，琴键也不亮
+  let secret='maj';
+  const gs=guess($('chGuess'),'只出大三和小三',true,{
+    ask(easy){const a=easy?['maj','min']:['maj','min','dim','aug'];secret=a[Math.floor(Math.random()*a.length)];pressGroup($('chBtns'),null);
+      head.setAttribute('fill','#d5daee');mouth.setAttribute('d','M76 126 L124 126');brows.forEach((b,i)=>[[58,58,82,58],[118,58,142,58]][i].forEach((v,j)=>b.setAttribute(['x1','y1','x2','y2'][j],v)));
+      keyEls.forEach(r=>r.setAttribute('fill',r.dataset.base));$('chRead').textContent='听一听：这张脸现在是什么表情？'},
+    play(){ring(secret)},
+    show(){pressGroup($('chBtns'),$('chBtns').querySelector('[data-c="'+secret+'"]'));show(secret,false)}});
+  show('maj',false);
+})();
+
+/* ---------- 听力小测 ---------- */
+(function(){
+  const KEY='yinyue-quiz-v1',CATS=['音高','节奏','旋律'],PENT=[60,62,64,67,69,72];
+  const rnd=n=>Math.floor(Math.random()*n),shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+  const RH=[[0,1,2,3],[0,1,1.5,2,3],[0,.5,1,2,3],[0,1,2,2.5,3],[0,1.5,2,3],[0,1,2.5,3]];
+  let items=[],i=0,score=[0,0,0],locked=false;
+  let hist=[];try{const j=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(j))hist=j}catch(e){}
+  function gen(){
+    const out=[];
+    // 音高：第二个音更高还是更低，差距从 4 个半音缩到半个半音
+    [4,2,1,.5].forEach(d=>{const up=Math.random()<.5,base=62+rnd(8);
+      out.push({c:0,q:'第二个音比第一个更高，还是更低？',o:['更高','更低'],a:up?0:1,
+        play(){tone(hz(base),0,.6,'sine',.25);tone(hz(base+(up?d:-d)),.85,.6,'sine',.25)}})});
+    // 节奏：两段一样还是不一样
+    shuffle([true,true,false,false]).forEach(same=>{const x=rnd(RH.length);let y=x;while(!same&&y===x)y=rnd(RH.length);
+      out.push({c:1,q:'这两段节奏一样，还是不一样？',o:['一样','不一样'],a:same?0:1,
+        play(){RH[x].forEach(t=>tone(1200,t*.42,.06,'square',.18));RH[y].forEach(t=>tone(1200,2.6+t*.42,.06,'square',.18))}})});
+    // 旋律：五个音，其中一个可能被换掉
+    shuffle([true,true,false,false]).forEach(same=>{
+      let k=1+rnd(4);const a=[k];for(let n=0;n<4;n++){k=Math.max(0,Math.min(5,k+[-2,-1,1,2][rnd(4)]));a.push(k)}
+      const b=a.slice();if(!same){const p=1+rnd(3);b[p]=b[p]>=5?4:b[p]<=0?1:b[p]+(Math.random()<.5?1:-1)}
+      out.push({c:2,q:'这两段旋律一样，还是不一样？',o:['一样','不一样'],a:same?0:1,
+        play(){a.forEach((n,j)=>tone(hz(PENT[n]),j*.4,.38,'triangle',.22));b.forEach((n,j)=>tone(hz(PENT[n]),2.8+j*.4,.38,'triangle',.22))}})});
+    return out;
+  }
+  const show=(el,on)=>{el.hidden=!on};
+  function ask(){
+    const it=items[i];locked=false;
+    $('qzQ').textContent='第 '+(i+1)+' / 12 题 · '+CATS[it.c]+'。'+it.q;
+    $('qzA').textContent=it.o[0];$('qzB').textContent=it.o[1];
+    listen(it);
+  }
+  const listen=it=>{solo(hush);hush();audio();it.play()};
+  function answer(k){
+    if(locked)return;locked=true;hush();const it=items[i],ok=k===it.a;if(ok)score[it.c]++;
+    $('qzQ').textContent=(ok?'答对了。':'答错了。')+'正确答案是“'+it.o[it.a]+'”。';
+    setTimeout(()=>{i++;if(i<items.length)ask();else finish()},1300);
+  }
+  function fmt(t){const d=new Date(t);return (d.getMonth()+1)+' 月 '+d.getDate()+' 日 '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+  function render(last){
+    let html='';
+    if(last)html+=CATS.map((c,k)=>'<div class="qbar"><span>'+c+'</span><i><b style="width:'+last[k]*25+'%"></b></i><span>'+last[k]+' / 4</span></div>').join('');
+    if(hist.length)html+='<ul class="qhist">'+hist.map(r=>'<li>'+fmt(r.t)+'：音高 '+r.s[0]+'，节奏 '+r.s[1]+'，旋律 '+r.s[2]+'，共 '+(r.s[0]+r.s[1]+r.s[2])+' / 12</li>').join('')+'</ul>';
+    $('qzRes').innerHTML=html;
+  }
+  function finish(){
+    hist.unshift({t:Date.now(),s:score.slice()});hist=hist.slice(0,8);
+    try{localStorage.setItem(KEY,JSON.stringify(hist))}catch(e){}
+    $('qzQ').textContent='做完了，共答对 '+(score[0]+score[1]+score[2])+' / 12。把分数记下来，结课后再测一次做对比。';
+    [$('qzAgain'),$('qzA'),$('qzB')].forEach(b=>show(b,false));
+    $('qzStart').textContent='再测一次';show($('qzStart'),true);render(score);
+  }
+  $('qzStart').onclick=()=>{audio();items=gen();i=0;score=[0,0,0];
+    show($('qzStart'),false);[$('qzAgain'),$('qzA'),$('qzB')].forEach(b=>show(b,true));$('qzRes').innerHTML='';ask()};
+  $('qzAgain').onclick=()=>{if(!locked)listen(items[i])};
+  $('qzA').onclick=()=>answer(0);$('qzB').onclick=()=>answer(1);
+  $('qzQ').textContent=hist.length?'这台设备上的历史成绩在下面。':'这台设备上还没有成绩记录。';
+  render(null);
+})();
+
+/* ---------- 写歌工作台 ---------- */
+(function(){
+  const ROWS=[72,69,67,64,62,60],LAB=['do','la','sol','mi','re','do'],KEY='yinyue-studio-v1',
+    CH=[{n:'C',notes:[60,64,67],bass:48},{n:'G',notes:[59,62,67],bass:43},{n:'Am',notes:[60,64,69],bass:45},{n:'F',notes:[60,65,69],bass:41}];
+  const mk=a=>ROWS.map(m=>a.map(x=>x===m)),blank=()=>ROWS.map(()=>Array(16).fill(false));
+  // 状态：A、B 两段各 6 行 16 拍，曲式 4 块，两个伴奏开关
+  let S={A:mk([64,64,67,69, 67,0,62,0, 64,64,60,62, 69,67,64,0]),
+         B:mk([72,0,69,67, 67,0,62,64, 69,0,67,64, 62,0,60,0]),form:['A','A','B','A'],drum:true,band:true};
+  // 作品代码：《名字》YY1.<A 段 24 位十六进制>.<B 段>.<曲式>.<鼓><伴奏>，名字可以没有
+  const hex=g=>{const bits=g.flat();let s='';for(let k=0;k<96;k+=4)s+=((bits[k]?8:0)|(bits[k+1]?4:0)|(bits[k+2]?2:0)|(bits[k+3]?1:0)).toString(16);return s};
+  const unhex=s=>{const bits=[];for(const ch of s){const v=parseInt(ch,16);bits.push(!!(v&8),!!(v&4),!!(v&2),!!(v&1))}return ROWS.map((_,r)=>bits.slice(r*16,r*16+16))};
+  const enc=S=>'YY1.'+hex(S.A)+'.'+hex(S.B)+'.'+S.form.join('')+'.'+(S.drum?1:0)+(S.band?1:0);
+  const dec=c=>{const m=/^YY1\.([0-9a-f]{24})\.([0-9a-f]{24})\.([AB]{4})\.([01])([01])$/.exec(c);
+    return m&&{A:unhex(m[1]),B:unhex(m[2]),form:m[3].split(''),drum:m[4]==='1',band:m[5]==='1'}};
+  // 作品架：每组一首，W 是 [{id,n 名字,c 代码}]，S 是正在写的那首
+  const WK='yinyue-works-v1',MAX=60,NEW=enc({A:blank(),B:blank(),form:['A','A','B','A'],drum:true,band:true});
+  let W=[],cur=0;
+  const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    clean=n=>String(n).replace(/[《》\s]+/g,' ').trim().slice(0,16),
+    uniq=n=>{if(!n){let k=1;while(W.some(w=>w.n==='第 '+k+' 首'))k++;return'第 '+k+' 首'}
+      let t=n,k=2;while(W.some(w=>w.n===t)){const tail=' ('+k+++')';t=n.slice(0,16-tail.length)+tail}return t},
+    empty=c=>/^YY1\.0+\.0+\./.test(c);
+  function read(want){try{const j=JSON.parse(localStorage.getItem(WK));
+    const l=j.list.filter(w=>w&&typeof w.c==='string'&&dec(w.c)&&typeof w.n==='string').map(w=>({id:String(w.id),n:w.n,c:w.c}));
+    if(!l.length)return false;W=l;cur=Math.max(0,W.findIndex(w=>w.id===(want||j.cur)));S=dec(W[cur].c);return true}catch(e){return false}}
+  if(!read()){
+    // 旧版只存一首，搬到作品架上
+    try{const j=JSON.parse(localStorage.getItem(KEY));
+      if(j&&Array.isArray(j.A)&&j.A.length===6&&Array.isArray(j.B)&&j.B.length===6&&Array.isArray(j.form)&&j.form.length===4&&dec(enc(j)))S=dec(enc(j))}catch(e){}
+    W=[{id:nid(),n:'第 1 首',c:enc(S)}];
+  }
+  const store=()=>{try{localStorage.setItem(WK,JSON.stringify({cur:W[cur].id,list:W}))}catch(e){}};
+  let unclear=null,arm=0;
+  // 内容变了或换了一首：之前的“撤销”和“再点一次删除”都作废
+  const touch=()=>{if(studioTouched){studioTouched();studioTouched=null}
+    unclear=null;$('sdClear').textContent='清空这一段';clearTimeout(arm);arm=0;$('sdDel').textContent='删掉这首'};
+  const save=()=>{touch();W[cur].c=enc(S);store()};
+  studioName=()=>W[cur].n;
+  studioPut=(p,g)=>{if(tm)stop();const old=S[p];S[p]=g;edit=p;paint();save();return()=>{if(tm)stop();S[p]=old;edit=p;paint();save()}};
+  function shelf(){[$('sdWork'),$('seqWork')].forEach((sel,k)=>{sel.replaceChildren(...W.map((w,i)=>new Option(w.n,i)));if(k)sel.add(new Option('＋ 新的一首','new'));sel.value=cur});
+    if(document.activeElement!==$('sdName'))$('sdName').value=W[cur].n}
+  function open(i){if(tm)stop();touch();cur=i;S=dec(W[i].c);edit='A';store();shelf();paint()}
+  function add(n,c){W.push({id:nid(),n:uniq(n),c});return W.length-1}
+  function fresh(){
+    if(W.length>=MAX){$('sdRead').textContent='已经有 '+MAX+' 首了。先复制全部作品留底，再删掉几首。';shelf();return false}
+    open(add('',NEW));$('sdRead').textContent='这是空白的新一首。先起个名字，再点格子写 A 段。';return true}
+  $('sdWork').onchange=e=>open(+e.target.value);
+  $('seqWork').onchange=e=>{const say=$('seqSay');say.hidden=false;
+    if(e.target.value==='new'){if(!fresh()){say.textContent=$('sdRead').textContent;return}}else open(+e.target.value);
+    say.textContent='接下来会存进“'+W[cur].n+'”。'};
+  $('sdNew').onclick=fresh;
+  $('sdName').oninput=e=>{const n=clean(e.target.value);if(!n)return;W[cur].n='';W[cur].n=uniq(n);store();shelf()};
+  $('sdName').onchange=e=>{e.target.value=W[cur].n};
+  $('sdDel').onclick=()=>{
+    if(!arm){touch();$('sdDel').textContent='再点一次就删除';arm=setTimeout(touch,4000);return}
+    const n=W[cur].n;W.splice(cur,1);if(!W.length)add('',NEW);open(Math.min(cur,W.length-1));$('sdRead').textContent='已删掉“'+n+'”，现在是“'+W[cur].n+'”。'};
+  // 同一个浏览器开了两个标签页时，互相同步，免得后保存的盖掉先保存的
+  addEventListener('storage',e=>{if(e.key===WK&&e.newValue){const id=W[cur].id;if(tm)stop();touch();if(read(id)){shelf();paint()}}});
+  let edit='A',tm=null,pos=0;
+  const grid=$('sdGrid'),cells=ROWS.map(()=>[]);
+  grid.appendChild(document.createElement('span'));
+  CH.forEach(c=>{const d=document.createElement('em');d.textContent=c.n;d.style.background=COL[c.bass%12];d.style.color=inkOn(c.bass%12);grid.appendChild(d)});
+  ROWS.forEach((m,r)=>{
+    const l=document.createElement('span');l.textContent=LAB[r];grid.appendChild(l);
+    for(let c=0;c<16;c++){
+      const b=document.createElement('button');b.style.setProperty('--c',COL[m%12]);b.setAttribute('aria-label',LAB[r]+' 第'+(c+1)+'拍');
+      b.onclick=()=>{S[edit][r][c]=!S[edit][r][c];if(S[edit][r][c])tone(hz(m));paint();save()};
+      grid.appendChild(b);cells[r][c]=b;
+    }
+  });
+  const slots=[0,1,2,3].map(i=>{const b=document.createElement('button');b.className='btn';
+    b.onclick=()=>{S.form[i]=S.form[i]==='A'?'B':'A';paint();save()};$('sdForm').appendChild(b);return b});
+  function paint(){
+    ROWS.forEach((_,r)=>cells[r].forEach((b,c)=>{b.classList.toggle('on',!!S[edit][r][c]);b.setAttribute('aria-pressed',!!S[edit][r][c])}));
+    slots.forEach((b,i)=>{b.textContent=S.form[i];b.style.background=S.form[i]==='A'?'var(--tomato)':'var(--cobalt)';
+      b.setAttribute('aria-label','第 '+(i+1)+' 块，现在是 '+S.form[i]+' 段，点击切换')});
+    $('sdEdit').querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===edit));
+    $('sdDrum').setAttribute('aria-pressed',!!S.drum);$('sdBand').setAttribute('aria-pressed',!!S.band);
+    if(!tm){const n=p=>S[p].flat().filter(Boolean).length;
+      $('sdRead').textContent='曲式 '+S.form.join(' ')+'。A 段 '+n('A')+' 个音，B 段 '+n('B')+' 个音。点曲式积木可以在 A 和 B 之间切换。'}
+  }
+  function mark(i,c){slots.forEach((b,k)=>b.classList.toggle('now',k===i));cells.forEach(row=>row.forEach((b,k)=>b.classList.toggle('now',k===c)));
+    if(c>=0&&c%4===0&&grid.scrollWidth>grid.clientWidth)grid.scrollLeft=cells[0][c].offsetLeft-cells[0][0].offsetLeft}
+  function stop(){if(tm)tm();tm=null;mark(-1,-1);$('sdPlay').textContent='播放整首';paint()}
+  // 第 pos 拍该响什么。T 发一个音，K 拍一下，现场播放和导出音频共用
+  function voice(pos,T,K){
+    const c=pos&15,p=S.form[pos>>4],ch=CH[c>>2];
+    if(S.drum){if(c%2===0)T(62,.2,'sine',.55);else K(.3)}
+    if(S.band){if(c%2===0)T(hz(ch.bass),.5,'triangle',.26);if(c%4===0)ch.notes.forEach(m=>T(hz(m),2.2,'sine',.07))}
+    ROWS.forEach((m,r)=>{if(S[p][r][c])T(hz(m),.5,'triangle',.2)});
+  }
+  function renderPcm(){
+    const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,sr=44100,beat=60/$('sdBpm').value;
+    const oc=new OC(1,Math.ceil((64*beat+2.6)*sr),sr);
+    for(let pos=0;pos<64;pos++){
+      const t=.05+pos*beat;
+      voice(pos,(f,dur,type,vol)=>{const o=oc.createOscillator(),g=oc.createGain();o.type=type;o.frequency.value=f;
+        g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+        o.connect(g);g.connect(oc.destination);o.start(t);o.stop(t+dur+.05)},
+      vol=>{const n=Math.floor(sr*.08),buf=oc.createBuffer(1,n,sr),d=buf.getChannelData(0);
+        for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+        const s=oc.createBufferSource(),f=oc.createBiquadFilter(),g=oc.createGain();
+        s.buffer=buf;f.type='bandpass';f.frequency.value=1800;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(oc.destination);s.start(t)});
+    }
+    return oc.startRendering().then(buf=>{
+      const d=buf.getChannelData(0),n=d.length;let peak=0;for(let i=0;i<n;i++)peak=Math.max(peak,Math.abs(d[i]));
+      const k=peak>.95?.95/peak:1,pcm=new Int16Array(n);
+      for(let i=0;i<n;i++)pcm[i]=Math.round(Math.max(-1,Math.min(1,d[i]*k))*32767);
+      return pcm;
+    });
+  }
+  function toWav(pcm){
+    const n=pcm.length,sr=44100,ab=new ArrayBuffer(44+n*2),v=new DataView(ab),str=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+    str(0,'RIFF');v.setUint32(4,36+n*2,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,n*2,true);
+    for(let i=0;i<n;i++)v.setInt16(44+i*2,pcm[i],true);
+    return new Blob([ab],{type:'audio/wav'});
+  }
+  // MP3 编码库只在第一次导出时才加载
+  let lame=null;
+  const loadLame=()=>lame||(lame=new Promise((ok,no)=>{const e=document.createElement('script');
+    e.src='https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';e.onload=ok;e.onerror=()=>{lame=null;no(new Error('lame'))};document.head.appendChild(e)}));
+  function toMp3(pcm){
+    const enc=new lamejs.Mp3Encoder(1,44100,128),out=[];
+    for(let i=0;i<pcm.length;i+=1152){const b=enc.encodeBuffer(pcm.subarray(i,i+1152));if(b.length)out.push(b)}
+    const b=enc.flush();if(b.length)out.push(b);
+    return new Blob(out,{type:'audio/mpeg'});
+  }
+  // 直接打开本页：存 WAV，不需要联网。在 claude.ai 里打开：平台只收 MP3，由它弹窗确认后保存
+  let saver=null;
+  if(document.body.classList.contains('framed')&&window.claude&&claude.use)
+    claude.use('downloads').then(d=>{if(d){saver=d;document.body.classList.add('cansave')}},()=>{});
+  let busy=false;
+  $('sdWav').onclick=async()=>{
+    if(busy)return;busy=true;const say=t=>{$('sdRead').textContent=t};
+    if(tm)stop();const file=W[cur].n.replace(/[\\/:*?"<>|.]+/g,' ').trim()||'我的第一首歌';say('正在生成音频，请稍等几秒。');
+    try{
+      if(saver){
+        const [pcm]=await Promise.all([renderPcm(),loadLame()]);
+        await saver.save({filename:file+'.mp3',data:toMp3(pcm)});
+        say('音频已保存，文件名是“'+file+'.mp3”。');
+      }else{
+        const a=document.createElement('a'),url=URL.createObjectURL(toWav(await renderPcm()));a.href=url;a.download=file+'.wav';
+        document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+        say('音频已生成，文件名是“'+file+'.wav”，到下载文件夹里找。');
+      }
+    }catch(e){
+      say(e&&e.code==='declined'?'没有保存。想要的时候再点一次。':e&&e.code==='rate_limited'?'刚刚已经请求过保存，请等一会儿再试。':'这里没法导出音频。请改用复制作品代码。');
+    }
+    busy=false;
+  };
+  function tick(){
+    if(pos>=64){stop();return}
+    const i=pos>>4,c=pos&15,p=S.form[i],ch=CH[c>>2];
+    if(edit!==p){edit=p;paint()}
+    mark(i,c);$('sdRead').textContent='正在播放第 '+(i+1)+' 块：'+p+' 段，和弦 '+ch.n+'。';
+    voice(pos,(f,dur,type,vol)=>tone(f,0,dur,type,vol),clap);
+    pos++;
+  }
+  $('sdPlay').onclick=()=>{if(tm){stop();return}solo(stop);audio();pos=0;$('sdPlay').textContent='停止';tm=metro(()=>60000/$('sdBpm').value,tick)};
+  $('sdEdit').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&!tm){edit=b.dataset.p;paint()}};
+  $('sdDrum').onclick=()=>{S.drum=!S.drum;paint();save()};
+  $('sdBand').onclick=()=>{S.band=!S.band;paint();save()};
+  $('sdClear').onclick=()=>{
+    if(unclear){const f=unclear;f();return}
+    const p=edit,old=S[p];if(!old.flat().some(Boolean))return;
+    S[p]=blank();paint();save();$('sdClear').textContent='撤销清空';
+    unclear=()=>{S[p]=old;if(!tm)edit=p;paint();save()}};
+  function copy(c,done){
+    const fallback=()=>{$('sdCode').value=c;$('sdCode').select();$('sdRead').textContent='没法自动复制。代码已放进输入框，请手动复制。'};
+    try{navigator.clipboard.writeText(c).then(()=>{$('sdRead').textContent=done},fallback)}catch(e){fallback()}
+  }
+  const line=w=>'《'+w.n+'》'+w.c;
+  $('sdCopy').onclick=()=>copy(line(W[cur]),'“'+W[cur].n+'”的作品代码已复制，可以粘贴发给老师或同学。');
+  $('sdCopyAll').onclick=()=>{const l=W.filter(w=>!empty(w.c));
+    if(!l.length){$('sdRead').textContent='还没有写了音符的作品。';return}
+    copy(l.map(line).join('\n'),'已复制 '+l.length+' 首作品的代码，空白的没算。粘贴到文档里就能留底。')};
+  // 可以贴一首，也可以把一整段聊天记录贴进来，里面的代码都会找出来
+  $('sdLoad').onclick=()=>{
+    const got=[...$('sdCode').value.matchAll(/(?:《([^《》]*)》\s*)?(YY1\.[0-9a-f]{24}\.[0-9a-f]{24}\.[AB]{4}\.[01]{2})/g)];
+    if(!got.length){$('sdRead').textContent='这不是有效的作品代码。请检查是否复制完整，代码里要有 YY1 开头的一长串。';return}
+    let first=-1,isNew=false,n=0,same=0,full=0;
+    got.forEach(m=>{const name=clean(m[1]||'');let i=W.findIndex(w=>w.c===m[2]&&(!name||w.n===name||w.n.startsWith(name+' (')));
+      if(i>=0)same++;else if(W.length>=MAX){full++;return}else{i=add(name,m[2]);n++;if(!isNew){isNew=true;first=i}}
+      if(first<0)first=i});
+    if(first>=0)open(first);
+    $('sdCode').value='';
+    $('sdRead').textContent=(n?'已载入 '+n+' 首。':'')+(same?same+' 首本来就有，没有重复添加。':'')+(full?full+' 首放不下，最多 '+MAX+' 首。':'')+(first>=0?'现在是“'+W[cur].n+'”，点“播放整首”听一听。':'');
+  };
+  shelf();
+  paint();
+})();
+
+/* ---------- 逐课教案 ---------- */
+let LESSONS=[],openBig=()=>{};
+(function(){
+  const SEG=[['钩子',3,'var(--tomato)'],['看动画',8,'var(--cobalt)'],['动身体',7,'var(--mint)'],['玩游戏',12,'var(--sun)'],['做作品',10,'var(--ink)'],['秀一下',5,'#fff']];
+  const UC=['var(--tomato)','var(--cobalt)','var(--mint)','var(--ink)'];
+  // 每课：标题、徽章、关键一句、六段内容、翻车点、对策、样机 id、(可选) 六段的自定义名称
+  const P=[
+   ['声音长什么样','声音侦探','声音只有三个旋钮：高低、大小、长相。',[
+     '老师不说话，躲在讲台后面依次弄响三样东西：晃钥匙、撕纸、敲水杯。学生闭眼猜。',
+     '打开声音橡皮筋。学生喊“高一点”“大声一点”“换个样子”，老师照做。三轮之后才说出音高、音量、音色这三个词。',
+     '人体滑块：音升高就慢慢站起，降低就蹲下；音量变大张开双臂，变小抱紧自己。',
+     '声音盲盒：每组一个袋子装三样物品。一人背过身弄响，别的组先用“高还是低、响还是轻、什么质感”描述，再猜是什么。',
+     '用三种不同的音色各说一遍自己的名字：嗓子、拍身体、身边的物品。',
+     '挑三组展示，全班投票选“最想不到的音色”。'],
+    '把“高”和“响”混为一谈','老师小声唱一个高音，再大声唱一个低音，各一次就分清了。','lab-wave'],
+   ['心跳与脚步','人体节拍器','拍子是音乐的心跳，可以快可以慢，但不能乱。',[
+     '全班把手指按在脖子上找脉搏，安静 20 秒。然后一起用嘴“咚”出来，听听全班有多不齐。',
+     '打开心跳脚印。速度从 60 慢慢拖到 160，让学生喊出哪一刻从走变成了跑。告诉他们这个数字叫每分钟拍数。',
+     '跟着大屏上的脚印在教室里走。老师偷偷改速度，看谁最先跟上。',
+     '红绿灯：声音响就踩着拍子走，一停全员定住。动了的人到前面当鼓手，帮老师敲拍子。',
+     '两人一组互相数 15 秒脉搏再乘以 4，把滑块调到这个数，跟着它拍一首大家都会唱的歌。',
+     '找出全班心跳最快和最慢的两位，分别按他们的速度合唱同一句。'],
+    '越拍越快','让抢拍的人改成踩脚。腿比手沉，自然就稳了。','lab-beat'],
+   ['节奏披萨店','披萨主厨','切得越碎拍得越密，但一张披萨永远是四拍。',[
+     '黑板上画一个圆。问：一张披萨 4 个人怎么分？8 个人呢？然后说，今天这张披萨会响。',
+     '打开节奏披萨。先切 4 片跟着拍，再切 2 片、8 片。让学生自己发现：片数变了，低音的“咚”没变，披萨还是那么大。',
+     '脚踩“咚”，手拍切片，嘴里念 ta、ti-ti、ta-a。三样同时做。',
+     '先全班玩一局拍子接接乐热身。再玩点餐接龙：老师喊“两片大的，四片小的”，小组拍出 ta ta ti-ti ti-ti。拍对的组当老板，出下一单。',
+     '用 ta、ti-ti、ta-a 和“嘘”四种卡片排出一张 4 小节的菜单，自己要能拍出来。',
+     '和邻组交换菜单，拍别人写的。'],
+    '一遇到八分音符就整体加速','脚上的“咚”绝对不能停。手跟脚，不是脚跟手。','lab-pizza'],
+   ['音阶楼梯','登顶队员','音阶是一架楼梯，其中有两级特别矮。',[
+     '老师唱 do re mi fa sol la si，停在 si，不唱最后一个音，憋住。等学生难受到自己唱出来。',
+     '打开音阶楼梯的大调。让学生数：哪两级台阶矮了一截？答案是 mi 到 fa、si 到 do。',
+     '身体楼梯：do 摸脚踝，re 摸膝盖，一路往上，高音 do 把手举过头顶。边唱边做。',
+     '听音跳台阶：地上贴 8 条胶带。老师点“盲听出题”，先响 do，再响要找的音，大屏上不显示。学生跳到自己觉得对的线上，再点“揭晓”。先只出 do、mi、sol，站稳了再取消勾选，八级都出。',
+     '两人一组，一个做动作一个唱，完整上下一遍楼梯。',
+     '电梯挑战：老师的手忽上忽下，全班跟着唱。'],
+    '唱不准','不单独纠正任何人。全班先只唱 do、mi、sol 三个音站稳，再把中间的音填进去。','lab-stair'],
+   ['五个音的中国风','宫商角徵羽','去掉两个爱吵架的音，剩下五个怎么排都好听。',[
+     '请一位从没学过琴的同学上来，在页面顶部的节奏格子上先点“清空”，再闭眼乱点 8 下，然后播放。全班会惊讶它像一首曲子。',
+     '把音阶楼梯切到五声，和大调对比。被抽掉的 fa 和 si 正好挨着那两级矮台阶，所以五声里没有半音，怎么走都不撞。再到旋律过山车里听一句茉莉花，它只用了这几个音。',
+     '五个人各当一个音站成一排。老师走到谁面前，谁就唱出自己的音并蹲一下。',
+     '格子接龙：节奏格子投在大屏上，每人上来添两个音符，不许删别人的。8 格填满后播放。',
+     '在节奏格子上做一段 8 拍旋律，要求以 do 开头、以 do 结尾。几组合用一台设备时，每组先在“存到”里选“新的一首”，再点“存进写歌 A 段”，第 9、11、12 课接着用。每次用同一台设备，或者复制作品代码留底。',
+     '连播三组，全班听哪一段最有古风。'],
+    '旋律乱点，听不出形状','加一条规则：相邻两格最多隔一行。','lab-stair'],
+   ['旋律过山车','轨道设计师','旋律是一条线。先看它往哪走，再管它是什么音。',[
+     '老师不出声，只用手在空中画出小星星的轮廓，让学生猜是哪首歌。',
+     '打开旋律过山车，每首歌都是先看后听。问：哪首最平？哪里有大跳？',
+     '全班用手跟着小车在空中画轨道，同时哼唱。',
+     '你画我唱：一人在白板上画一条 8 拍的线，搭档用“啦”照着唱。只看上行下行对不对，不要求音准。',
+     '选一首自己会唱的歌的第一句，画成旋律线，标出最高点和一次跳进。',
+     '把画贴到墙上，大家猜歌名。'],
+    '把声音大当成音高高','回到第 1 课的人体滑块，复习十秒。','lab-coaster'],
+   ['两个音的距离','握手大师','两个音合不合得来，看它们的波多久握一次手。',[
+     '老师点小二度，连点几次，看谁先皱眉。再换成纯五度，看大家的表情松开。有琴的话，按住相邻的两个键更明显。',
+     '打开两条波的握手。按八度、五度、三度、三全音、小二度的顺序，每次先猜“融洽还是打架”，再听。',
+     '两人面对面：一人每 2 拍拍一下手，另一人每 3 拍拍一下。找到两人同时拍响的那一刻，这就是五度的握手。',
+     '好朋友还是冤家：每人一张绿牌一张红牌。老师点“盲听出题”，大屏上只有问号，学生听完举牌，再点“揭晓”。意见不统一的那几组音，正好拿来讨论。',
+     '拖动“距离”滑块，试出自己最喜欢的 3 组音程，记下各隔几个半音，再各起一个名字，比如“放学”“牙疼”。',
+     '念出名字，再用滑块放出来，全班猜它是融洽型还是打架型。'],
+    '认为“打架”的音程就是难听、不能用','点一下和弦表情脸里的减三和弦。紧张感也是一种有用的颜色。','lab-interval'],
+   ['和弦表情包','表情包画家','三个音叠起来就有了表情，中间那个音决定是笑还是哭。',[
+     '老师面无表情地站着。先放大三和弦，再放小三和弦。问：老师现在心情怎么样？',
+     '打开和弦表情脸。重点看琴键：大三和小三之间，只有中间那个键挪了一格。',
+     '三人一组当 do、mi、sol 站成一排。中间那位蹲下半截，整组就从晴天变成阴天。',
+     '晴天雨天：教室左边是晴天，右边是雨天。老师点“盲听出题”，大屏上是一张没表情的脸，学生听完跑到对应的一侧，再点“揭晓”。之后取消“只出大三和小三”，中间地带开始有人站。',
+     '老师准备两张图片，比如生日蛋糕和下雨的窗户。给每张配一个和弦，并说出理由。',
+     '故意反着配一次，感受有多别扭。'],
+    '把音的高低当成明暗','始终在同一个 do 上切换大小和弦，最低的音不动。','lab-chord'],
+   ['四个和弦走天下','四和弦骑士','四个和弦转圈，就够写出一首歌。',[
+     '老师开着转盘不停，依次点早安歌、跳跳歌、晚安歌，全班跟着唱。问：歌换了三首，伴奏换了吗？',
+     '打开四和弦转盘。认识四块颜色，跟着指针喊出和弦名。再换另外两种顺序，听气氛怎么变。',
+     '教室四个角各代表一个和弦。听到换和弦，全班转身指向那个角。',
+     '和弦接歌：转盘不停，各组轮流接唱任何能套上的歌。接不上就换下一组。',
+     '选一种顺序用转盘伴奏，把第 5 课写的五声旋律唱进去，或者唱一句现成的歌。',
+     '三组现场唱，其余人在二、四拍上拍手。'],
+    '学生点的歌套不上','先用转盘自带的三首小调保底。样机下面的“老师备课”列了 12 首现成的歌，课前挑 5 首跟着转盘唱一遍。同时坦白说明：不是所有歌都只用这四个和弦。','lab-loop'],
+   ['乐器动物园','乐队队长','一首歌是一栋楼：鼓是钟，贝斯是地基，和声是墙的颜色，旋律是住在里面的人。',[
+     '播放叠叠乐的完整四层，然后突然只留下贝斯。问：刚才你听到它了吗？',
+     '打开乐队叠叠乐，从鼓开始一层层加。每加一层就问：多了什么？少了它会怎样？',
+     '全班分四组当四层：跺脚当鼓，低声“嘟”当贝斯，哼长音当和声，唱旋律。老师像调音台一样用手势开关各组。',
+     '乐队拼图：老师点“盲听出题”，电脑随机开两到三层，屏幕上不显示。小组抢答开的是哪几层，再点“揭晓”。',
+     '只用人声和身体做一段三层循环，录 15 秒。',
+     '每组播放录音，让别组指出谁是哪一层。'],
+    '四层一开，全班越来越吵','先约定音量手势。旋律组永远最后一个进。','lab-layers'],
+   ['曲式积木','积木建筑师','重复让人记住，对比让人不腻。',[
+     '把小星星的第一段连唱四遍。问：腻不腻？再唱完整版，问：哪里让你松了一口气？',
+     '打开曲式积木。先点单块听，再播放全曲。换到欢乐颂，让学生找出 A 和 A′ 差在哪里，答案是最后两个音。',
+     '听到 A 段站着，听到 B 段坐下。',
+     '给熟歌贴积木：放一首全班都会的歌，每组用彩纸在桌上排出段落顺序，最后对答案。',
+     '给自己的歌画结构图，至少有一次重复和一次对比。第 5 课存进写歌工作台的旋律当 A，新写一句当 B。画完可以先到写歌工作台里试听。',
+     '结构图贴上墙，互相预测对方的歌听起来会是什么样。'],
+    '想让每一段都不一样','规定全曲最多用两种颜色的积木。','lab-form'],
+   ['发布会','唱作人','你现在不只会听歌。你会拆开它，也会装一首新的。',[
+     '教室变成舞台。老师当主持人报幕，从学生进门那一刻起就是演出。',
+     '每组打开写歌工作台，在“作品”里找到自己那首并写上组名，把自己的 A 段和 B 段填进去，排好曲式，完整播放一遍，确认怎么开头、怎么结尾。',
+     '全班用第 2 课的脚步加第 3 课的节奏做一次集体热身。',
+     '每组表演 30 秒作品，加一句话介绍。观众的任务是找出作品里用到的一个知识点。',
+     '互相颁奖：最洗脑的旋律、最稳的拍子、最大胆的和弦。每个人都拿到第 12 枚徽章。下课前每组复制作品代码发给老师，老师可以一次全贴进写歌工作台，全班的歌就在一台设备上了。',
+     '把 12 枚徽章排成一行，从声音侦探到唱作人。问：哪一课最想再上一次？'],
+    '有人怯场','允许以制作人的身份只播放工作台里的作品，不上台表演。','lab-studio',['开场','彩排','暖场','演出','颁奖','回顾']]
+  ];
+  LESSONS=P.map(p=>({name:p[0],text:p[3],to:p[6],seg:p[7]}));
+  const box=$('plans');
+  P.forEach((p,i)=>{
+    const d=document.createElement('details');d.className='plan';d.open=i===0;d.style.setProperty('--u',UC[Math.floor(i/3)]);
+    d.innerHTML='<summary><i>第 '+(i+1)+' 课</i>'+p[0]+'<span class="medal">徽章：'+p[1]+'</span></summary><div class="plan-body"><blockquote>'+p[2]+'</blockquote><ol>'+
+      p[3].map((t,k)=>'<li><b style="--k:'+SEG[k][2]+'">'+(p[7]?p[7][k]:SEG[k][0])+' <u data-k="'+k+'">'+SEG[k][1]+'</u>′</b><span>'+t+'</span></li>').join('')+
+      '</ol><p class="trap"><b>容易翻车：</b>'+p[4]+'。<b>对策：</b>'+p[5]+'</p>'+
+      (p[6]?'<button class="try" data-to="'+p[6]+'" style="background:var(--u)">打开这一课的动画</button>':'')+'<p class="local"><button class="btn one">只打印这一课</button></p></div>';
+    box.appendChild(d);
+  });
+  box.addEventListener('click',e=>{const b=e.target.closest('.try');if(b)$(b.dataset.to).scrollIntoView({behavior:'smooth',block:'center'})});
+  box.addEventListener('click',e=>{const b=e.target.closest('.one');if(!b)return;const me=b.closest('.plan');
+    box.querySelectorAll('.plan').forEach(d=>d.classList.toggle('no',d!==me));document.body.classList.add('pp');try{window.print()}catch(x){}});
+  $('plPrint').onclick=()=>{box.querySelectorAll('details').forEach(d=>{d.open=true;d.classList.remove('no')});document.body.classList.add('pp');
+    try{window.print()}catch(e){}};
+  addEventListener('afterprint',()=>{document.body.classList.remove('pp');box.querySelectorAll('.no').forEach(d=>d.classList.remove('no'))});
+})();
+
+/* ---------- 课堂计时条 ---------- */
+// 样机开大屏时，标题旁边显示这一段还剩多久
+const timerMini=document.createElement('span');timerMini.className='mini';timerMini.hidden=true;
+(function(){
+  const SEG=[['钩子',3,'var(--tomato)'],['看动画',8,'var(--cobalt)'],['动身体',7,'var(--mint)'],['玩游戏',12,'var(--sun)'],['做作品',10,'var(--ink)'],['秀一下',5,'var(--ink-soft)']];
+  // 三种课长，对应“学员不同，怎么改”那张表
+  const LENS={30:[3,5,5,7,6,4],45:[3,8,7,12,10,5],60:[4,10,10,16,14,6]},LK='yinyue-timer-len';
+  const END=[];let len=45,TOTAL=0;try{const v=+localStorage.getItem(LK);if(LENS[v])len=v}catch(e){}
+  const fills=SEG.map(s=>{const d=document.createElement('div');d.style.setProperty('--k',s[2]);
+    d.innerHTML='<i></i><span>'+s[0]+'</span>';$('tmBar').appendChild(d);return d});
+  function setLen(n){len=n;let a=0;LENS[n].forEach((m,i)=>{a+=m;END[i]=a*60000;fills[i].style.flex=m;document.querySelectorAll('#plans u[data-k="'+i+'"]').forEach(u=>u.textContent=m)});TOTAL=END[5];$('tmLen').value=n}
+  setLen(len);
+  // 今天上哪一课：段名、提示和动画都跟着换
+  const SK='yinyue-timer-les';let les=0;
+  try{const v=+localStorage.getItem(SK);if(LESSONS[v])les=v}catch(e){}
+  LESSONS.forEach((l,i)=>$('tmLes').add(new Option('第 '+(i+1)+' 课 '+l.name,i)));
+  const nm=k=>(LESSONS[les].seg||[])[k]||SEG[k][0];
+  function setLes(i){les=i;$('tmLes').value=i;fills.forEach((d,k)=>d.lastChild.textContent=nm(k))}
+  setLes(les);
+  $('tmLes').onchange=e=>{setLes(+e.target.value);if(rec()&&(iv||base>0)&&base<TOTAL){rec().les=les;saveRec()}try{localStorage.setItem(SK,les)}catch(x){}paint()};
+  $('tmDemo').onclick=()=>openBig($(LESSONS[les].to));
+  const TK='yinyue-timer-v1';let lock=null;
+  // 防息屏：浏览器不支持或不允许就算了，不影响计时
+  function awake(on){try{if(on&&!lock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(!iv){l.release();return}lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})},()=>{});
+    else if(!on&&lock){lock.release();lock=null}}catch(e){}}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iv)awake(true)});
+  const keep=()=>{try{iv||base?localStorage.setItem(TK,JSON.stringify({base,since,on:!!iv})):localStorage.removeItem(TK)}catch(e){}};
+  // 课后记录：每上一次课一条，used 是六段实际用掉的毫秒，暂停不算
+  const RK='yinyue-timer-rec';let recs=[];
+  try{const j=JSON.parse(localStorage.getItem(RK));if(Array.isArray(j))recs=j.filter(x=>x&&LESSONS[x.les]&&LENS[x.len]&&Array.isArray(x.used)&&x.used.length===6&&x.used.every(Number.isFinite)&&Array.isArray(x.cold))}catch(e){}
+  const rec=()=>recs[recs.length-1],sum=a=>a.reduce((x,y)=>x+y,0),
+    saveRec=()=>{try{localStorage.setItem(RK,JSON.stringify(recs))}catch(e){}};
+  function newRec(){if(rec()&&sum(rec().used)<60000&&!rec().note)recs.pop();   // 点着玩的不留
+    recs.push({les,len,date:new Date().toLocaleDateString('zh-CN'),used:[0,0,0,0,0,0],cold:[],note:''});recs=recs.slice(-40);saveRec();$('tmNote').value='';$('tmSaid').textContent=''}
+  const part=(e0,e1,k)=>Math.max(0,Math.min(e1,END[k])-Math.max(e0,k?END[k-1]:0)),
+    used=k=>rec()?rec().used[k]+(iv?part(base,el(),k):0):0;
+  // 把正在走的这一截记进课后记录，再从现在重新起算
+  function commit(){if(!iv)return;const e=el();if(rec()){for(let k=0;k<6;k++)rec().used[k]+=part(base,e,k);saveRec()}base=e;since=Date.now()}
+  let base=0,since=0,iv=null,seg=0;   // base：暂停前累计的毫秒；since：本次开始的时刻
+  const el=()=>Math.min(TOTAL,base+(iv?Date.now()-since:0));
+  const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const at=e=>{let k=0;while(k<5&&e>=END[k])k++;return k};
+  const mins=ms=>ms<1000?'没上':'实际'+(ms<60000?'不到 1 分':' '+Math.round(ms/60000)+' 分');
+  const rows=SEG.map((_,i)=>{const d=document.createElement('div'),t=document.createElement('span'),b=document.createElement('button');b.className='btn';b.textContent='冷场';
+    b.onclick=()=>{const c=rec().cold,p=c.indexOf(i);p<0?c.push(i):c.splice(p,1);saveRec();paint()};d.append(t,b);$('tmRows').appendChild(d);return[t,b]});
+  let arm=0;const disarm=()=>{if(arm){clearTimeout(arm);arm=0;$('tmReset').textContent='重来'}};
+  function paint(){
+    const e=el(),k=at(e),real=[0,1,2,3,4,5].reduce((a,i)=>a+used(i),0);
+    fills.forEach((d,i)=>{const s0=i?END[i-1]:0;d.firstChild.style.width=Math.max(0,Math.min(1,(e-s0)/(END[i]-s0)))*100+'%';
+      d.classList.toggle('now',i===k&&e<TOTAL&&(iv||base>0))});
+    const live=e<TOTAL&&(iv||base>0),how=nm(k)+'：'+LESSONS[les].text[k],hp=$('tmHow').lastChild;if(hp.textContent!==how)hp.textContent=how;
+    timerMini.hidden=!live;$('tmLen').disabled=!!live;
+    if(live){timerMini.textContent=nm(k)+' '+mmss(END[k]-e)+(iv?'':' 暂停');timerMini.classList.toggle('soon',END[k]-e<=60000)}
+    if(!live)disarm();
+    $('tmRec').hidden=!rec();if(rec())rows.forEach(([t,b],i)=>{const x=rec(),n=(LESSONS[x.les].seg||[])[i]||SEG[i][0],v=n+'：计划 '+LENS[x.len][i]+' 分，'+mins(used(i));
+      if(t.textContent!==v)t.textContent=v;b.setAttribute('aria-pressed',x.cold.includes(i))});
+    $('tmRead').textContent=e>=TOTAL?'下课。'+len+' 分钟的内容都走完了。':
+      (!iv&&!base)?'还没开始。六段一共 '+len+' 分钟。':
+      nm(k)+'，这一段还剩 '+mmss(END[k]-e)+'。已经上了 '+Math.floor(real/60000)+' 分钟'+(Math.abs(real-e)<60000?'':real>e?'，比计划晚 '+Math.floor((real-e)/60000)+' 分钟':'，比计划早 '+Math.floor((e-real)/60000)+' 分钟')+'。'+(iv?'':'（已暂停）');
+    $('tmGo').textContent=iv?'暂停':base>0&&e<TOTAL?'继续':'开始上课';
+  }
+  function halt(){if(iv){commit();clearInterval(iv);iv=null;awake(false)}}
+  function step(){
+    const e=el(),k=at(e);
+    if(e>=TOTAL){halt();keep();[0,.25,.5].forEach(t=>tone(880,t,.2,'triangle',.3))}
+    else if(k!==seg){seg=k;commit();keep();tone(660,0,.18,'triangle',.3);tone(880,.22,.3,'triangle',.3)}
+    paint();
+  }
+  $('tmGo').onclick=()=>{
+    if(iv){halt();keep();paint();return}
+    audio();if(base>=TOTAL){base=0;seg=0}
+    if(!base)newRec();
+    since=Date.now();iv=setInterval(step,250);awake(true);keep();paint();
+  };
+  $('tmNext').onclick=()=>{const e=el(),k=at(e);if(e>=TOTAL)return;audio();if(!iv&&!base)newRec();commit();base=END[k];since=Date.now();keep();step()};
+  // 往回拨 1 分钟。刚自动跳到下一段时点它，就回到上一段接着做。已经下课也能再续
+  $('tmMore').onclick=()=>{if(!iv&&!base)return;audio();const end=base>=TOTAL;commit();base=Math.max(0,el()-60000);since=Date.now();seg=at(base);
+    if(end&&!iv){iv=setInterval(step,250);awake(true)}keep();paint()};
+  $('tmLen').onchange=e=>{setLen(+e.target.value);try{localStorage.setItem(LK,len)}catch(x){}base=0;seg=0;keep();paint()};
+  $('tmNote').value=rec()?rec().note||'':'';
+  $('tmNote').oninput=e=>{if(rec()){rec().note=e.target.value;saveRec()}};
+  const report=x=>{const n=i=>(LESSONS[x.les].seg||[])[i]||SEG[i][0];
+    return'第 '+(x.les+1)+' 课 '+LESSONS[x.les].name+'（'+x.date+'，计划 '+x.len+' 分，'+mins(sum(x.used))+'）\n'+
+      x.used.map((u,i)=>n(i)+'：计划 '+LENS[x.len][i]+' 分，'+mins(u)+(x.cold.includes(i)?'，冷场':'')).join('\n')+(x.note?'\n备注：'+x.note:'')};
+  const give=l=>{commit();keep();const t=l().map(report).join('\n\n'),show=()=>{$('tmSaid').textContent='没法自动复制，请手动选中下面的文字：\n'+t};
+    try{navigator.clipboard.writeText(t).then(()=>{$('tmSaid').textContent='已复制，可以粘贴到文档或聊天里。'},show)}catch(e){show()}};
+  $('tmCopy').onclick=()=>give(()=>[rec()]);
+  $('tmCopyAll').onclick=()=>give(()=>recs);
+  $('tmReset').onclick=()=>{
+    if((iv||base>0)&&base<TOTAL&&!arm){$('tmReset').textContent='再点一次重来';arm=setTimeout(disarm,4000);return}
+    disarm();halt();base=0;seg=0;keep();paint()};
+  // 刷新后接着走。超过一节课没下课的旧记录不要
+  try{const j=JSON.parse(localStorage.getItem(TK));
+    if(j&&j.base>=0&&j.base<TOTAL){const e=j.base+(j.on?Date.now()-j.since:0);
+      if(e>=0&&e<TOTAL){base=j.base;since=j.since;seg=at(e);if(j.on){iv=setInterval(step,250);awake(true)}}else keep()}
+    else keep()}catch(e){}
+  paint();
+})();
+
+/* ---------- 大屏模式 ---------- */
+(function(){
+  let cur=null;
+  function set(st){
+    if(cur){cur.classList.remove('big');cur.querySelector('.bigbtn').textContent='大屏';timerMini.remove()}
+    cur=st===cur?null:st;
+    if(cur){cur.classList.add('big');const b=cur.querySelector('.bigbtn');b.textContent='退出大屏';if(cur.id!=='timer')b.before(timerMini)}
+    document.body.classList.toggle('lock',!!cur);
+    requestAnimationFrame(()=>dispatchEvent(new Event('resize')));
+  }
+  openBig=st=>{if(st&&st!==cur)set(st)};
+  document.querySelectorAll('.stage').forEach(st=>{
+    const b=document.createElement('button');b.className='bigbtn';b.textContent='大屏';b.onclick=()=>set(st);
+    st.querySelector('h3').appendChild(b);
+  });
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)set(cur)});
+})();
+
+/* ---------- 公用：简谱、播放、扇形 ---------- */
+const DEG=[0,2,4,5,7,9,11];
+// 简谱写法：数字是唱名，前面加 . 低八度，带 ' 高八度，后面 - 两拍，+ 一拍半，* 四分之三拍，_ 半拍，= 四分之一拍，:n 直接写拍数
+function parse(s){return s.split(' ').map(t=>{const lo=t[0]==='.';if(lo)t=t.slice(1);
+  const x=t.split(':'),u=x[0],d=x[1]?+x[1]:u.endsWith('-')?2:u.endsWith('+')?1.5:u.endsWith('*')?.75:u.endsWith('_')?.5:u.endsWith('=')?.25:1;
+  return{m:60+DEG[+u[0]-1]-(lo?12:0)+(u.includes("'")?12:0),d}})}
+function playNotes(notes,bpm,onNote,onEnd){
+  let i=0,d=0;const beat=60000/bpm;
+  const stop=metro(()=>d*beat,()=>{
+    if(i>=notes.length){stop();onEnd&&onEnd();return}
+    const n=notes[i];d=n.d;tone(hz(n.m),0,d*beat/1000*.95,'triangle',.22);onNote&&onNote(i,n);i++});
+  return stop;
+}
+function wedge(C,R,a0,a1){const p=a=>[C+R*Math.sin(a),C-R*Math.cos(a)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${C} ${C}L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z`}
+const SONGS={
+  tw:{a:'1 1 5 5 6 6 5- 4 4 3 3 2 2 1-',b:'5 5 4 4 3 3 2- 5 5 4 4 3 3 2-'},
+  ode:{a:'3 3 4 5 5 4 3 2 1 1 2 3 3+ 2_ 2-',a2:'3 3 4 5 5 4 3 2 1 1 2 3 2+ 1_ 1-',b:'2 2 3 1 2 3_ 4_ 3 1 2 3_ 4_ 3 2 1 2 .5-'},
+  tiger:{a:'1 2 3 1 1 2 3 1 3 4 5- 3 4 5-'},
+  jasmine:{a:"3 3_ 5_ 6_ 1'_ 1'_ 6_ 5 5_ 6_ 5"},
+  // 康定情歌开头两句，2/4 拍。阿里郎开头四小节，原谱 9/8 拍，这里把一个八分音符记成半拍
+  kangding:{a:"3_ 5_ 6_ 6= 5= 6* 3= 2 3_ 5_ 6_ 6= 5= 6_ 3+"},
+  arirang:{a:".5:2.5 .6_ .5 .6_ 1:2.5 2_ 1 2_ 3+ 2_ 3_ 2_ 1 .6_ .5:2.5 .6_ .5_ .6_"}
+};
+function fitCanvas(cv,g){const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return[w,h]}
+
+/* ---------- 心跳脚印 ---------- */
+(function(){
+  const svg=$('beat');
+  const heart=svgEl('path',{d:'M70 128 C10 86 30 34 70 62 C110 34 130 86 70 128Z',fill:'#ff4b3e',stroke:'#1a1a3d','stroke-width':4,'stroke-linejoin':'round'});
+  heart.style.transformOrigin='70px 85px';svg.appendChild(heart);
+  const feet=[];
+  for(let i=0;i<8;i++){const x=165+i*41,y=i%2?114:56;
+    const f=svgEl('ellipse',{cx:x,cy:y,rx:22,ry:13,fill:'#d5daee',stroke:'#1a1a3d','stroke-width':2.5,transform:`rotate(${i%2?-8:8} ${x} ${y})`});
+    svg.appendChild(f);feet.push(f)}
+  let tm=null,i=0;
+  const name=b=>b<66?'慢板，像散步':b<108?'行板，像走路':b<132?'中板，像快走':b<168?'快板，像小跑':'急板，像冲刺';
+  const read=()=>{$('btRead').textContent='每分钟 '+$('btBpm').value+' 拍。'+name(+$('btBpm').value)+'。'};
+  function tick(){
+    feet.forEach((f,k)=>f.setAttribute('fill',k===i?COL[i%2?7:0]:'#d5daee'));
+    tone(i%4?660:880,0,.08,'square',.1);pop(heart);i=(i+1)%8;
+  }
+  function halt(){if(tm)tm();tm=null;$('btPlay').textContent='开始走';feet.forEach(f=>f.setAttribute('fill','#d5daee'))}
+  $('btPlay').onclick=()=>{
+    if(tm){halt();return}
+    solo(halt);audio();i=0;$('btPlay').textContent='停下';tm=metro(()=>60000/$('btBpm').value,tick);
+  };
+  $('btBpm').oninput=read;read();
+})();
+
+/* ---------- 旋律过山车 ---------- */
+(function(){
+  const svg=$('coaster'),S={
+    tw:[parse(SONGS.tw.a),'小星星：开头从 do 到 sol 是一次大跳，之后一级一级滑回家。'],
+    ode:[parse(SONGS.ode.a),'欢乐颂：几乎全是挨着走的级进，所以特别好唱。'],
+    tiger:[parse(SONGS.tiger.a),'两只老虎：先爬三级再跳回原地，同一段轨道走两遍。'],
+    jasmine:[parse(SONGS.jasmine.a),'茉莉花：江苏民歌，这一句只用了五声音阶里的音，线条像波浪一样小步起伏。'],
+    kangding:[parse(SONGS.kangding.a),'康定情歌：四川康定的民歌。两句都从 mi 爬到 la 再滑下来，像翻一座小山。整首歌最后落在 la 上，是羽调式。',84],
+    arirang:[parse(SONGS.arirang.a),'阿里郎：朝鲜半岛的民歌，中国朝鲜族也世代传唱。三个三个一组地摇，像荡秋千。这一句只用了 sol、la、do、re、mi 五个音。',132]};
+  let cur='tw',segs=[],cart,stop=null;
+  function halt(){if(stop){stop();stop=null}$('coPlay').textContent='发车'}
+  function build(){
+    halt();svg.textContent='';segs=[];
+    const ns=S[cur][0],T=ns.reduce((a,n)=>a+n.d,0),lo=Math.min(...ns.map(n=>n.m)),hi=Math.max(...ns.map(n=>n.m)),
+      st=Math.min(12,140/(hi-lo||1));let t=0,prev=null;
+    ns.forEach(n=>{
+      const x0=20+t/T*440+5,x1=Math.max(x0,20+(t+n.d)/T*440-6),y=172-(n.m-lo)*st;
+      if(prev)svg.appendChild(svgEl('line',{x1:prev.x1,y1:prev.y,x2:x0,y2:y,stroke:'#1a1a3d','stroke-width':2}));
+      const l=svgEl('line',{x1:x0,y1:y,x2:x1,y2:y,stroke:COL[n.m%12],'stroke-width':10,'stroke-linecap':'round'});
+      svg.appendChild(l);segs.push({x0,x1,y,l});prev={x1,y};t+=n.d;
+    });
+    cart=svgEl('circle',{cx:segs[0].x0,cy:segs[0].y-17,r:9,fill:'#fff',stroke:'#1a1a3d','stroke-width':3});
+    svg.appendChild(cart);$('coRead').textContent=S[cur][1];
+  }
+  $('coPlay').onclick=()=>{
+    if(stop){halt();return}
+    solo(halt);audio();$('coPlay').textContent='停车';
+    stop=playNotes(S[cur][0],S[cur][2]||112,i=>{const s=segs[i];cart.setAttribute('cx',(s.x0+s.x1)/2);cart.setAttribute('cy',s.y-17);
+      try{s.l.animate([{strokeWidth:'20px'},{strokeWidth:'10px'}],{duration:260})}catch(e){}},halt);
+  };
+  $('coSongs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;cur=b.dataset.s;
+    $('coSongs').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));build()};
+  build();
+})();
+
+/* ---------- 两条波的握手 ---------- */
+(function(){
+  const cv=$('ival'),g=cv.getContext('2d'),ratio={1:16/15,2:9/8,3:6/5,4:5/4,5:4/3,6:Math.SQRT2,7:3/2,8:8/5,9:5/3,10:9/5,11:15/8,12:2},say={
+    12:'八度：低音振 1 次，高音正好振 2 次。融洽到像同一个音。',
+    7:'纯五度：低音每振 2 次，高音振 3 次，就握一次手。空旷、稳定。',
+    4:'大三度：每 4 次对上 5 次。温暖、甜。',
+    6:'三全音：几乎永远对不上。古时候的人叫它“魔鬼音程”。',
+    1:'小二度：两条波挤得太近，合起来忽大忽小，听着发颤。',
+    2:'大二度：低音振 8 次，高音振 9 次才对上。还是挤，但没有小二度那么刺。',
+    3:'小三度：每 5 次对上 6 次。柔和，有点忧伤。',
+    5:'纯四度：每 3 次对上 4 次。稳稳的，很开阔。',
+    8:'小六度：每 5 次对上 8 次。温柔里带一点酸。',
+    9:'大六度：每 3 次对上 5 次。明亮、舒展。',
+    10:'小七度：每 5 次对上 9 次。悬着，想接着往下走。',
+    11:'大七度：每 8 次对上 15 次。差一点点就到八度，绷得很紧。'};
+  let iv=7;
+  function draw(){
+    const [w,h]=fitCanvas(cv,g),base=10,r=ratio[iv],k=2*Math.PI/w;
+    if(gs.on){g.fillStyle='#1a1a3d';g.font='700 '+Math.round(h*.6)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('？',w/2,h/2);
+      $('ivRead').textContent='听一听：这两个音是融洽，还是打架？';return}
+    const line=(fn,col,lw)=>{g.strokeStyle=col;g.lineWidth=lw;g.lineJoin='round';g.beginPath();for(let x=0;x<=w;x++){const y=fn(x);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()};
+    line(x=>h*.27-Math.sin(x*k*base)*h*.2,'#ff4b3e',3);
+    line(x=>h*.27-Math.sin(x*k*base*r)*h*.2,'#2748f0',3);
+    line(x=>h*.76-(Math.sin(x*k*base)+Math.sin(x*k*base*r))*h*.1,'#1a1a3d',3.5);
+    $('ivRead').textContent=say[iv]+'（隔 '+iv+' 个半音）';
+  }
+  $('ivBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);play()};
+  function play(){solo(hush);hush();tone(hz(60),0,1.6,'sine',.2);tone(hz(60)*ratio[iv],0,1.6,'sine',.2)}
+  function mark(){$('ivBtns').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!gs.on&&+b.dataset.i===iv));if(!gs.on)$('ivDist').value=iv}
+  function pick(n){gs.end();iv=n;mark();draw()}
+  $('ivDist').oninput=()=>{pick(+$('ivDist').value);play()};
+  const gs=guess($('ivGuess'),'只出八度和小二度',false,{
+    ask(easy){const a=easy?[12,1]:[12,7,4,6,1];iv=a[Math.floor(Math.random()*a.length)];mark();draw()},play,show(){mark();draw()}});
+  addEventListener('resize',draw);draw();
+})();
+
+/* ---------- 四和弦转盘 ---------- */
+(function(){
+  const svg=$('wheel'),C=120,R=100,bar=()=>240000/$('lpBpm').value,CH=[
+    {n:'C',r:'1',notes:[60,64,67],bass:48},{n:'G',r:'5',notes:[59,62,67],bass:43},
+    {n:'Am',r:'6',notes:[60,64,69],bass:45},{n:'F',r:'4',notes:[60,65,69],bass:41}];
+  // 三首自编小调。每个和弦配一小节：[第几个半拍, 音, 几个半拍, 字]。第 1、3 拍都落在和弦里的音上，所以换顺序也合得上
+  const TUNES=[
+    {0:[[0,64,2,'太'],[2,67,2,'阳'],[4,67,2,'出'],[6,64,2,'来']],1:[[0,62,2,'小'],[2,62,2,'鸟'],[4,67,2,'在'],[6,67,2,'叫']],
+     2:[[0,69,2,'背'],[2,69,2,'上'],[4,64,2,'书'],[6,60,2,'包']],3:[[0,69,2,'出'],[2,67,2,'门'],[4,72,2,'去'],[6,69,2,'跑']]},
+    {0:[[0,60,1,'跳'],[1,62,1,'一'],[2,64,2,'跳'],[4,67,1,'拍'],[5,67,1,'拍'],[6,64,2,'手']],1:[[0,62,1,'转'],[1,64,1,'一'],[2,67,2,'圈'],[4,62,1,'再'],[5,62,1,'回'],[6,67,2,'头']],
+     2:[[0,69,1,'左'],[1,67,1,'边'],[2,69,2,'走'],[4,64,1,'右'],[5,64,1,'边'],[6,69,2,'走']],3:[[0,72,1,'我'],[1,69,1,'们'],[2,67,2,'是'],[4,69,1,'好'],[5,69,1,'朋'],[6,72,2,'友']]},
+    {0:[[0,67,3,'月'],[3,69,1,'亮'],[4,64,4,'圆']],1:[[0,67,3,'星'],[3,64,1,'星'],[4,62,4,'亮']],
+     2:[[0,64,3,'风'],[3,67,1,'停'],[4,69,4,'了']],3:[[0,72,3,'睡'],[3,69,1,'着'],[4,69,4,'了']]}];
+  let ord=[0,1,2,3],parts=[],hand,raf=0,tm=null,step=0,shown=0,at=0,tune=null,words=[];
+  function lyric(){
+    const box=$('lpSing');box.textContent='';words=[];
+    if(!tune){box.textContent='';return}
+    ord.forEach((ci,q)=>{const s=document.createElement('span');s.style.setProperty('--c',COL[CH[ci].bass%12]);
+      tune[ci].forEach(n=>{const b=document.createElement('b');b.textContent=n[3];s.appendChild(b);words[q*8+n[0]]=b});box.appendChild(s)});
+  }
+  function build(){
+    svg.textContent='';parts=[];
+    ord.forEach((ci,q)=>{const c=CH[ci];
+      const p=svgEl('path',{d:wedge(C,R,q*Math.PI/2,(q+1)*Math.PI/2),fill:COL[c.bass%12],stroke:'#1a1a3d','stroke-width':3,'stroke-linejoin':'round'});
+      svg.appendChild(p);parts.push(p);
+      const a=(q+.5)*Math.PI/2,x=C+58*Math.sin(a),y=C-58*Math.cos(a);
+      svg.appendChild(svgEl('text',{x,y:y+2,'text-anchor':'middle','font-size':24,'font-weight':700,style:'fill:'+inkOn(c.bass%12)},c.n));
+      svg.appendChild(svgEl('text',{x,y:y+21,'text-anchor':'middle','font-size':13,style:'fill:'+inkOn(c.bass%12)},c.r+' 级'));
+    });
+    hand=svgEl('line',{x1:C,y1:C,x2:C,y2:C-R+8,stroke:'#fff','stroke-width':6,'stroke-linecap':'round'});
+    svg.appendChild(hand);svg.appendChild(svgEl('circle',{cx:C,cy:C,r:9,fill:'#1a1a3d'}));
+    $('lpRead').textContent=ord.map(i=>CH[i].n).join(' → ')+' → 回到开头';
+  }
+  // 声音按半拍走节拍器，指针单独按画面刷新转，互不拖累
+  function tick(){
+    const q=step>>3,h=step%8,c=CH[ord[q]],half=bar()/8000;
+    if(h%2===0)c.notes.forEach(m=>tone(hz(m),0,.32,'triangle',tune?.07:.11));
+    if(h===0){tone(hz(c.bass),0,1.3,'triangle',.28);try{parts[q].animate([{opacity:.45},{opacity:1}],{duration:500})}catch(e){}}
+    const n=tune&&tune[ord[q]].find(n=>n[0]===h);
+    if(n){tone(hz(n[1]),0,n[2]*half+.12,'triangle',.3);words.forEach(b=>b.classList.remove('now'));words[step].classList.add('now')}
+    shown=step;at=performance.now();step=(step+1)%32;
+  }
+  function frame(now){
+    const part=at?Math.min(1,Math.max(0,now-at)/(bar()/8)):0;
+    hand.setAttribute('transform',`rotate(${(shown+part)/32*360} ${C} ${C})`);
+    raf=requestAnimationFrame(frame);
+  }
+  const restart=()=>{step=shown=0;at=0};
+  function halt(){if(tm)tm();tm=null;cancelAnimationFrame(raf);$('lpPlay').textContent='开转';hand.removeAttribute('transform');words.forEach(b=>b.classList.remove('now'))}
+  $('lpPlay').onclick=()=>{
+    if(tm){halt();return}
+    solo(halt);audio();restart();$('lpPlay').textContent='停下';tm=metro(()=>bar()/8,tick);raf=requestAnimationFrame(frame);
+  };
+  $('lpOrd').onclick=e=>{const b=e.target.closest('button');if(!b)return;ord=b.dataset.o.split(',').map(Number);pressGroup($('lpOrd'),b);build();lyric();restart()};
+  // 换歌不停转盘：伴奏一直是同一个，只有旋律在换
+  $('lpTune').onclick=e=>{const b=e.target.closest('button');if(!b)return;tune=b.dataset.t===''?null:TUNES[b.dataset.t];pressGroup($('lpTune'),b);lyric()};
+  build();
+})();
+
+/* ---------- 乐队叠叠乐 ---------- */
+(function(){
+  const box=$('lyGrid'),all=[...Array(16).keys()],L=[
+    {k:'鼓',role:'鼓管时间',c:COL[0],st:[0,2,4,6,7,8,10,12,14,15]},
+    {k:'贝斯',role:'贝斯打地基',c:COL[9],st:[0,3,6,8,11,14]},
+    {k:'和声',role:'和声上颜色',c:COL[7],st:all},
+    {k:'旋律',role:'旋律讲故事',c:COL[2],st:[0,2,3,5,6,8,10,11,13,14]}];
+  const kick=[0,4,7,8,12,15],bass={0:48,3:48,6:55,8:45,11:45,14:52},pad={0:[60,64,67],8:[57,60,64]},
+        mel={0:76,2:79,3:81,5:79,6:76,8:72,10:74,11:76,13:74,14:69};
+  const on=[true,false,false,false],cells=[];let tm=null,s=0;
+  L.forEach((l,r)=>{const sp=document.createElement('span');sp.textContent=l.k;box.appendChild(sp);cells[r]=[];
+    for(let i=0;i<16;i++){const c=document.createElement('i');box.appendChild(c);cells[r][i]=c}});
+  function paint(){
+    $('lyBtns').querySelectorAll('[data-l]').forEach((b,r)=>b.setAttribute('aria-pressed',!gs.on&&on[r]));
+    if(gs.on){cells.flat().forEach(c=>c.style.background='');$('lyRead').textContent='听一听：现在开着哪几层？';return}
+    L.forEach((l,r)=>cells[r].forEach((c,i)=>c.style.background=l.st.includes(i)?(on[r]?l.c:'var(--line)'):''));
+    const open=L.filter((_,r)=>on[r]).map(l=>l.role);
+    $('lyRead').textContent=open.length?open.join('，')+'。':'全部关掉了，打开一层试试。';
+  }
+  function tick(){
+    cells.forEach(row=>row.forEach((c,i)=>c.classList.toggle('now',i===s)));
+    if(on[0]){if(kick.includes(s))tone(62,0,.2,'sine',.6);if(s%4===2)clap(.35)}
+    if(on[1]&&bass[s])tone(hz(bass[s]),0,.3,'triangle',.3);
+    if(on[2]&&pad[s])pad[s].forEach(m=>tone(hz(m),0,2.3,'sine',.09));
+    if(on[3]&&mel[s])tone(hz(mel[s]),0,.32,'triangle',.2);
+    s=(s+1)%16;
+  }
+  function halt(){if(tm)tm();tm=null;$('lyPlay').textContent='播放';cells.flat().forEach(c=>c.classList.remove('now'))}
+  $('lyPlay').onclick=()=>{
+    if(tm){halt();return}
+    solo(halt);audio();s=0;$('lyPlay').textContent='停止';tm=metro(()=>300,tick);
+  };
+  $('lyBtns').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;gs.end();const r=+b.dataset.l;on[r]=!on[r];paint()};
+  const gs=guess($('lyGuess'),'只开一层',false,{
+    ask(easy){const n=easy?1:2+Math.floor(Math.random()*2),o=[0,1,2,3].map(r=>[Math.random(),r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);on.fill(false);o.slice(0,n).forEach(r=>on[r]=true);paint()},
+    play(){if(tm)halt();hush();$('lyPlay').click()},show(){paint()}});
+  paint();
+})();
+
+/* ---------- 曲式积木 ---------- */
+(function(){
+  const box=$('fmBlocks'),F={
+    tw:{bpm:120,secs:[['A','a'],['B','b'],['A','a']],say:'小星星是 A B A：出门，看风景，回家。最常见的三段式。'},
+    ode:{bpm:132,secs:[['A','a'],['A′','a2'],['B','b'],['A′','a2']],say:'欢乐颂是 A A′ B A′：同一句唱了三遍，只有 B 段出去转了一圈。'}},
+    colr={'A':'var(--tomato)','A′':'#ff8a5c','B':'var(--cobalt)'};
+  let cur='tw',stop=null,btns=[];
+  function halt(){if(stop){stop();stop=null}btns.forEach(b=>b.classList.remove('now'));$('fmPlay').textContent='播放全曲'}
+  function play(idx){
+    halt();hush();solo(halt);audio();const ns=[];
+    idx.forEach(i=>parse(SONGS[cur][F[cur].secs[i][1]]).forEach(n=>ns.push({m:n.m,d:n.d,s:i})));
+    if(idx.length>1)$('fmPlay').textContent='停止';
+    stop=playNotes(ns,F[cur].bpm,(i,n)=>btns.forEach((b,k)=>b.classList.toggle('now',k===n.s)),halt);
+  }
+  function build(){
+    halt();box.textContent='';
+    btns=F[cur].secs.map(([lab],i)=>{const b=document.createElement('button');b.textContent=lab;b.style.setProperty('--c',colr[lab]);
+      b.setAttribute('aria-label','第 '+(i+1)+' 段，'+lab);b.onclick=()=>play([i]);box.appendChild(b);return b});
+    $('fmRead').textContent=F[cur].say;
+  }
+  $('fmPlay').onclick=()=>{if(stop)halt();else play(F[cur].secs.map((_,i)=>i))};
+  $('fmSongs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;cur=b.dataset.s;
+    $('fmSongs').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));build()};
+  build();
+})();
+
+/* ---------- 拍子接接乐 ---------- */
+(function(){
+  const cv=$('game'),g=cv.getContext('2d'),BEAT=60000/92,LEAD=4,HX=90,PPB=120,WIN=170;
+  let hits=[],t0=0,asked=0,raf=0,ok=0,perfect=0,combo=0,best=0,lastTick=-1,fb={txt:'',t:-1e9,col:'#1a1a3d'};
+  function gen(){
+    hits=[];
+    for(let b=0;b<32;b++){const r=b<4?0:Math.random(),t=(LEAD+b)*BEAT;
+      if(r<.6)hits.push({t,k:4,s:0});
+      else if(r<.88){hits.push({t,k:8,s:0});hits.push({t:t+BEAT/2,k:8,s:0})}}
+  }
+  function draw(now){
+    const [w,h]=fitCanvas(cv,g),y=h/2+8;
+    for(let b=Math.floor(now/BEAT);;b++){const x=HX+(b*BEAT-now)/BEAT*PPB;if(x>w)break;
+      g.strokeStyle='#d5daee';g.lineWidth=b%4===0?4:1.5;g.beginPath();g.moveTo(x,24);g.lineTo(x,h-8);g.stroke()}
+    g.fillStyle='#ffc928';g.strokeStyle='#1a1a3d';g.lineWidth=2.5;g.beginPath();g.rect(HX-6,18,12,h-22);g.fill();g.stroke();
+    hits.forEach(n=>{
+      const x=HX+(n.t-now)/BEAT*PPB;if(n.s===1||x<-30||x>w+30)return;
+      const r=n.k===4?20:13;g.globalAlpha=n.s===2?.25:1;
+      g.fillStyle=n.k===4?'#ff4b3e':'#2748f0';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke();
+      g.fillStyle='#1a1a3d';g.beginPath();g.arc(x-r*.32,y-r*.15,r*.13,0,7);g.arc(x+r*.32,y-r*.15,r*.13,0,7);g.fill();
+      g.globalAlpha=1;
+    });
+    if(now-fb.t<500){g.fillStyle=fb.col;g.font='24px "ZCOOL KuaiLe","Noto Sans SC",sans-serif';g.fillText(fb.txt,HX+16,20)}
+  }
+  const say=(txt,col,now)=>{fb={txt,col,t:now}};
+  function end(){
+    cancelAnimationFrame(raf);raf=0;$('gmStart').textContent='再来一局';
+    const n=hits.length,p=ok/n;
+    $('gmRead').textContent='命中 '+ok+' / '+n+'，其中完美 '+perfect+' 个，最长连击 '+best+'。'+
+      (p>=.9?'拿到节奏大师徽章。':p>=.6?'拍子很稳，再快一点就满分。':'再来一局，先跟着“嘀嘀”声点头找拍子。');
+  }
+  function frame(abs){
+    if(lastTick<0&&ac&&ac.state!=='running'&&abs-asked<1500){t0=abs;raf=requestAnimationFrame(frame);return}
+    // 提示音按真实时间响，画面和判定往后推 lag，和耳朵听到的对齐
+    const now=abs-t0-lag,bi=Math.floor((abs-t0)/BEAT);
+    if(bi!==lastTick&&bi>=0){lastTick=bi;tone(bi%4?440:660,0,.06,'square',.07);
+      if(bi<LEAD)$('gmRead').textContent='预备，'+(LEAD-bi);else if(bi===LEAD)$('gmRead').textContent='连击 0'}
+    hits.forEach(n=>{if(!n.s&&now-n.t>WIN){n.s=2;combo=0;say('漏了','#585a7c',now);$('gmRead').textContent='连击 0'}});
+    draw(now);
+    if(now>hits[hits.length-1].t+1200)end();else raf=requestAnimationFrame(frame);
+  }
+  function hit(){
+    if(cal){cal.taps.push(performance.now());return}
+    if(!raf)return;
+    const now=performance.now()-t0-lag;clap(.4);
+    let near=null;hits.forEach(n=>{if(!n.s&&(!near||Math.abs(n.t-now)<Math.abs(near.t-now)))near=n});
+    if(near&&Math.abs(near.t-now)<WIN){
+      near.s=1;ok++;combo++;best=Math.max(best,combo);
+      if(Math.abs(near.t-now)<75){perfect++;say('完美','#14b892',now)}else say('不错','#2748f0',now);
+    }else{combo=0;say('空拍','#ff4b3e',now)}
+    $('gmRead').textContent='连击 '+combo;
+  }
+  // 校准：响 12 下，跟着拍，取每次拍晚了多少的中位数
+  const LK='yinyue-lag-v1',GAP=700;
+  let lag=0,cal=null;try{const v=+localStorage.getItem(LK);if(v>=-100&&v<=450)lag=v}catch(e){}
+  function calEnd(){
+    const {beeps,taps}=cal,ds=taps.map(t=>{const d=beeps.map(b=>t-b).filter(d=>d>=-200&&d<GAP-200);return d.length?d[0]:null}).filter(d=>d!==null).sort((a,b)=>a-b);
+    calStop();
+    const mid=ds[ds.length>>1],near=ds.filter(d=>Math.abs(d-mid)<90).length;
+    if(ds.length<6||near<ds.length*.6){$('gmRead').textContent='没校准成，原来的设置没变。要跟着声音稳稳地拍，至少拍 6 下。';return}
+    lag=Math.max(-100,Math.min(450,Math.round(mid)));if(Math.abs(lag)<20)lag=0;
+    try{localStorage.setItem(LK,lag)}catch(e){}
+    $('gmRead').textContent=lag?'校准好了，延迟约 '+lag+' 毫秒，之后每一局都会自动扣掉。换了音箱请重新校准。':'校准好了，几乎没有延迟。';
+  }
+  function calStop(){if(cal){cal.stop();cal=null}$('gmCal').textContent='校准音箱延迟'}
+  $('gmCal').onclick=()=>{
+    if(cal){calStop();$('gmRead').textContent='校准取消了。';return}
+    solo(calStop);audio();$('gmCal').textContent='取消校准';
+    const c=cal={beeps:[],taps:[],stop:()=>{}};
+    $('gmRead').textContent='只听声音，不看画面。每响一下就按“拍”或空格键，一共 12 下。';
+    c.stop=metro(()=>GAP,()=>{if(c.beeps.length>=12){calEnd();return}c.beeps.push(performance.now());tone(880,0,.07,'square',.14)});
+  };
+  function halt(){if(!raf)return;cancelAnimationFrame(raf);raf=0;$('gmStart').textContent='开始一局';$('gmRead').textContent='这一局停下了。点“开始一局”重新来。'}
+  $('gmStart').onclick=()=>{
+    solo(halt);audio();cancelAnimationFrame(raf);gen();ok=perfect=combo=best=0;lastTick=-1;
+    $('gmStart').textContent='重新开始';t0=asked=performance.now();raf=requestAnimationFrame(frame);
+  };
+  $('gmHit').addEventListener('pointerdown',e=>{e.preventDefault();hit()});
+  $('gmHit').addEventListener('click',e=>{if(e.detail===0)hit()});
+  addEventListener('keydown',e=>{if((raf||cal)&&e.code==='Space'&&!e.repeat){e.preventDefault();hit()}});
+  addEventListener('resize',()=>{if(!raf)draw(0)});
+  gen();draw(0);
+})();
+</script>
+</body>
+</html>

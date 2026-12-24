@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>看得见的音乐课 课堂道具包</title>
+<style>
+/* A4 打印稿：每个 .page 一页，虚线是裁剪线 */
+@page{size:A4;margin:12mm}
+:root{--ink:#1a1a3d;--soft:#585a7c;--line:#c9cee6;--tomato:#ff4b3e;--cobalt:#2748f0;--sun:#ffc928;--mint:#14b892}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:11pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{height:272mm;break-after:page;display:flex;flex-direction:column;gap:5mm;overflow:hidden}
+.page:last-child{break-after:auto}
+h1{font-size:30pt;margin:0;line-height:1.2}
+h2{font-size:15pt;margin:0;display:flex;align-items:baseline;gap:4mm}
+h2 small{font-size:10pt;font-weight:400;color:var(--soft)}
+p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:10.5pt}
+th,td{border:1.2pt solid var(--ink);padding:2mm 2.5mm;text-align:left;vertical-align:top}
+th{background:#eef1fa;font-weight:700}
+.cards{flex:1;display:grid;gap:0;min-height:0}
+.card{border:1.2pt dashed var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;text-align:center;min-height:0}
+.card b{font-size:26pt;line-height:1.1}
+.card span{font-size:10.5pt;color:var(--soft)}
+.card svg{height:34mm}
+.big{font-size:54pt;font-weight:700;line-height:1}
+.fill{color:#fff}
+.fill span{color:#fff}
+.medal{width:44mm;height:44mm;border-radius:50%;border:2pt solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1.2}
+.medal i{font-style:normal;font-size:22pt;font-weight:700}
+.medal em{font-style:normal;font-size:11pt;font-weight:700}
+.strip{flex:1;border:1.2pt dashed var(--soft);display:flex;align-items:center;justify-content:space-between;padding:0 12mm;color:#fff;font-weight:700;font-size:30pt;min-height:0}
+.strip small{font-size:13pt}
+.blank td{height:11.5mm}
+.rule{border:1.2pt dashed var(--soft);padding:5mm;display:flex;flex-direction:column;gap:2mm;min-height:0;font-size:12.5pt;line-height:1.55}
+.rule h3{margin:0;font-size:17pt;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2.5pt solid var(--k);padding-bottom:1.5mm}
+.rule h3 small{font-size:10pt;font-weight:400;color:var(--soft)}
+.rule b{color:var(--k)}
+</style>
+</head>
+<body>
+<script>
+const INK='#1a1a3d';
+const COL={do:'#e8352e',re:'#f58a1f',mi:'#f2c70f',fa:'#8cc63f',sol:'#17a89a',la:'#6b55c9',si:'#e056a0'};
+const NOTE={
+  ta:`<svg viewBox="0 0 60 100"><rect x="36" y="12" width="4.5" height="68" fill="${INK}"/><ellipse cx="25" cy="80" rx="15" ry="10.5" transform="rotate(-20 25 80)" fill="${INK}"/></svg>`,
+  titi:`<svg viewBox="0 0 120 100"><rect x="36" y="12" width="4.5" height="68" fill="${INK}"/><rect x="96" y="12" width="4.5" height="68" fill="${INK}"/><rect x="36" y="12" width="64.5" height="10" fill="${INK}"/><ellipse cx="25" cy="80" rx="15" ry="10.5" transform="rotate(-20 25 80)" fill="${INK}"/><ellipse cx="85" cy="80" rx="15" ry="10.5" transform="rotate(-20 85 80)" fill="${INK}"/></svg>`,
+  taa:`<svg viewBox="0 0 60 100"><rect x="36" y="12" width="4.5" height="68" fill="${INK}"/><ellipse cx="25" cy="80" rx="13" ry="8.5" transform="rotate(-20 25 80)" fill="#fff" stroke="${INK}" stroke-width="5"/></svg>`,
+  xu:`<svg viewBox="0 0 60 100"><path d="M22 14 L38 36 L24 50 L40 70 Q22 62 26 84" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+const page=html=>document.body.insertAdjacentHTML('beforeend','<section class="page">'+html+'</section>');
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const cards=(cols,rows,inner)=>`<div class="cards" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">${inner}</div>`;
+
+/* 1 封面与清单 */
+page(`<h1>看得见的音乐课<br>课堂道具包</h1>
+<p>配合 12 节课使用。彩色打印效果最好；黑白打印也能用，音阶地贴和曲式积木请按上面的字来认。虚线是裁剪线，建议用 200 克以上的卡纸，或打印后过塑。</p>
+<table>
+<tr><th style="width:9%">页码</th><th style="width:22%">道具</th><th style="width:15%">用在哪一课</th><th>怎么用</th><th style="width:19%">建议份数</th></tr>
+<tr><td>2 到 3</td><td>节奏卡片</td><td>第 3 课</td><td>点餐接龙时老师举牌出题；做作品时每组用卡片排出 4 小节的节奏菜单。</td><td>每组一套</td></tr>
+<tr><td>4</td><td>音阶地贴</td><td>第 4、5 课</td><td>裁成 8 条贴在地上，听音跳台阶。五声那一课拿走 fa 和 si 两条。</td><td>全班一套</td></tr>
+<tr><td>5</td><td>红绿举牌</td><td>第 7、8 课</td><td>第 7 课：绿牌是融洽，红牌是打架。第 8 课：绿牌是晴天，红牌是雨天。</td><td>每人一绿一红</td></tr>
+<tr><td>6</td><td>曲式积木</td><td>第 11 课</td><td>听歌时在桌上排出段落顺序。一样的段落用一样的颜色。</td><td>每组一套</td></tr>
+<tr><td>7</td><td>12 枚徽章</td><td>每一课</td><td>每课交出作品就发当课的徽章。只做记录，不拿来比较。</td><td>每人一套</td></tr>
+<tr><td>8</td><td>课堂观察表</td><td>老师用</td><td>每课后花一分钟填。只记两件事：谁没出声，哪一段冷场。</td><td>一份</td></tr>
+<tr><td>9</td><td>听力小测登记表</td><td>第 1 课前、第 12 课后</td><td>登记每人三项成绩，比较全班平均分的前后变化。</td><td>一份</td></tr>
+<tr><td>10 到 11</td><td>游戏规则卡</td><td>每一课</td><td>玩游戏那 12 分钟用。每课一张，老师拿在手里，照着念就能开始。</td><td>老师一套</td></tr>
+</table>
+<p style="color:var(--soft)">节奏卡片的读法沿用柯达伊教学法：四分音符读 ta，两个八分音符读 ti-ti，二分音符读 ta-a，休止读“嘘”并做一个不出声的手势。音阶地贴的颜色和课程页面一致。</p>`);
+
+/* 2-3 节奏卡片 */
+const rc=(k,name,say)=>`<div class="card">${NOTE[k]}<b>${name}</b><span>${say}</span></div>`;
+page(`<h2>节奏卡片 一<small>第 3 课 · 沿虚线裁开</small></h2>`+cards(2,4,
+  rep(4,()=>rc('ta','ta','四分音符 · 一拍一下'))+rep(4,()=>rc('titi','ti-ti','两个八分音符 · 一拍两下'))));
+page(`<h2>节奏卡片 二<small>第 3 课 · 沿虚线裁开</small></h2>`+cards(2,4,
+  rep(4,()=>rc('taa','ta-a','二分音符 · 一下占两拍'))+rep(4,()=>rc('xu','嘘','四分休止 · 一拍不出声'))));
+
+/* 4 音阶地贴 */
+const steps=[['do′','高音 1'],['si','7'],['la','6'],['sol','5'],['fa','4'],['mi','3'],['re','2'],['do','1']];
+page(`<h2>音阶地贴<small>第 4、5 课 · 裁成 8 条，从 do 到高音 do 依次贴在地上</small></h2>`+
+  steps.map(([n,j])=>`<div class="strip" style="background:${COL[n.replace('′','')]};color:${['re','mi','fa'].includes(n)?INK:'#fff'}"><span>${n}</span><small>简谱 ${j}</small></div>`).join(''));
+
+/* 5 红绿举牌 */
+const flag=(c,a,b)=>`<div class="card fill" style="background:${c}"><div class="big">${a}</div><span style="font-size:16pt">${b}</span></div>`;
+page(`<h2>红绿举牌<small>第 7、8 课 · 每人一绿一红，可以背对背粘成一张</small></h2>`+cards(2,2,
+  flag('#14b892','融洽','第 8 课当“晴天”用')+flag('#ff4b3e','打架','第 8 课当“雨天”用')+
+  flag('#14b892','融洽','第 8 课当“晴天”用')+flag('#ff4b3e','打架','第 8 课当“雨天”用')));
+
+/* 6 曲式积木 */
+const blk=(c,t)=>`<div class="card fill" style="background:${c}"><div class="big">${t}</div></div>`;
+page(`<h2>曲式积木<small>第 11 课 · 一样的段落用一样的颜色</small></h2>`+cards(3,4,
+  rep(5,()=>blk('#ff4b3e','A'))+rep(3,()=>blk('#ff8a5c','A′'))+rep(4,()=>blk('#2748f0','B'))));
+
+/* 7 徽章 */
+const badges=['声音侦探','人体节拍器','披萨主厨','登顶队员','宫商角徵羽','轨道设计师','握手大师','表情包画家','四和弦骑士','乐队队长','积木建筑师','唱作人'];
+const uc=['#ff4b3e','#2748f0','#14b892','#1a1a3d'];
+page(`<h2>12 枚徽章<small>每课一枚 · 沿圆边剪下</small></h2>`+cards(3,4,
+  badges.map((b,i)=>`<div class="card" style="border:0"><div class="medal" style="background:${uc[Math.floor(i/3)]}"><i>${i+1}</i><em>${b}</em></div></div>`).join('')));
+
+/* 8 课堂观察表 */
+const lessons=['声音长什么样','心跳与脚步','节奏披萨店','音阶楼梯','五个音的中国风','旋律过山车','两个音的距离','和弦表情包','四个和弦走天下','乐器动物园','曲式积木','发布会'];
+page(`<h2>课堂观察表<small>老师用 · 每课后花一分钟填</small></h2>
+<table class="blank"><tr><th style="width:5%">课</th><th style="width:19%">主题</th><th style="width:11%">日期</th><th style="width:20%">谁没出声</th><th style="width:22%">哪一段冷场或超时</th><th>下次怎么改</th></tr>
+${lessons.map((l,i)=>`<tr><td>${i+1}</td><td>${l}</td><td></td><td></td><td></td><td></td></tr>`).join('')}</table>
+<p style="color:var(--soft)">六段的名字：钩子 3 分钟、看动画 8 分钟、动身体 7 分钟、玩游戏 12 分钟、做作品 10 分钟、秀一下 5 分钟。</p>`);
+
+/* 9 听力小测登记表 */
+page(`<h2>听力小测登记表<small>第 1 课前测一次，第 12 课后再测一次 · 每项满分 4</small></h2>
+<table class="blank"><tr><th rowspan="2" style="width:5%">号</th><th rowspan="2" style="width:19%">学员</th><th colspan="4">课前</th><th colspan="4">课后</th></tr>
+<tr><th>音高</th><th>节奏</th><th>旋律</th><th>合计</th><th>音高</th><th>节奏</th><th>旋律</th><th>合计</th></tr>
+${rep(16,i=>`<tr><td>${i+1}</td>${rep(9,()=>'<td></td>')}</tr>`)}
+<tr><th colspan="2">全班平均</th>${rep(8,()=>'<td></td>')}</tr></table>
+<p style="color:var(--soft)">这是自制小测，没有经过效度检验。只比较同一批学员的前后变化，不用它判断谁有没有天赋。</p>`);
+
+/* 10-11 游戏规则卡：名称、准备、怎么玩、太简单了、太难了 */
+const games=[
+ ['声音盲盒','每组一个不透明的袋子，装三样能弄响的东西。','一人背过身弄响一样。别的组先说：高还是低，响还是轻，什么质感。说完才能猜。猜中得一分。','两样东西一起响。','先把三样东西亮出来看一遍。'],
+ ['红绿灯','打开“心跳脚印”。','声音响，踩着拍子走；声音停，全员定住。动了的人到前面当鼓手，帮老师敲拍子。','每次重新开始都换一个速度。','先原地踏步，不走动。'],
+ ['点餐接龙','每组一套节奏卡片。','老师喊“两片大的，四片小的”，小组拍出 ta ta ti-ti ti-ti。拍对的组当老板，出下一单。','订单里加一个“嘘”。','老师先拍一遍，学生照着拍。'],
+ ['听音跳台阶','8 条音阶地贴，从 do 到高音 do 排好。','打开“音阶楼梯”，点“盲听出题”。先响 do，再响要找的音，学生跳到对应的那条上，再点“揭晓”。','取消“只出大调的 do、mi、sol”，八级都出。','先点几下大屏上的台阶，听熟 do、mi、sol 再开始。'],
+ ['格子接龙','把页面顶部的节奏格子投到大屏，先清空。','每人上来添两个音符，不许删别人的。8 格填满就播放，全班听一遍。','相邻两格最多隔一行。','每人只添一个音符。'],
+ ['你画我唱','白板和笔，两人一组。','一人画一条 8 拍的线，搭档用“啦”照着唱。只看上行下行对不对，不要求音准。','线里必须有一次跳进。','只画一直上或一直下的线。'],
+ ['好朋友还是冤家','打开“两条波的握手”。每人一绿一红两张举牌。','点“盲听出题”，学生听完同时举牌：绿牌融洽，红牌打架。意见不统一时，请两边各说一句理由，再点“揭晓”。','蒙眼举牌，不看别人。','勾上“只出八度和小二度”。'],
+ ['晴天雨天','打开“和弦表情脸”。教室左边是晴天，右边是雨天。','点“盲听出题”。听到大三和弦跑到左边，听到小三和弦跑到右边。跑错不罚，点“再听一遍”，最后揭晓。','取消“只出大三和小三”，减三和增三站到中间。','坐着举红绿牌，不跑。'],
+ ['和弦接歌','打开“四和弦转盘”。从页面里的“老师备课”歌单挑 5 首，课前跟着转盘唱过一遍。','转盘不停，各组轮流接唱能套上的歌。接不上就轮到下一组。','不许重复别组唱过的歌。','全班跟着转盘唱自带的早安歌、跳跳歌、晚安歌。'],
+ ['乐队拼图','打开“乐队叠叠乐”。','点“盲听出题”，电脑随机开两到三层，屏幕不显示。小组抢答开的是哪几层，再点“揭晓”。答对得一分。','全班闭眼，播放中途关掉一层，问少了谁。','勾上“只开一层”。'],
+ ['给熟歌贴积木','每组一套曲式积木，选一首全班都会的歌。','边听边在桌上排出段落顺序，一样的段落用一样的颜色。听完各组对答案。','不看别组，听一遍就定稿。','先只找副歌在哪里。'],
+ ['班级音乐节','打开“我的第一首歌”，载入各组的作品代码。','每组表演 30 秒，加一句话介绍。观众找出作品里用到的一个知识点。','观众说出它的曲式。','只播放作品，不上台。']];
+[0,6].forEach(k=>page(`<h2>游戏规则卡 ${k?'二':'一'}<small>第 ${k+1} 到 ${k+6} 课 · 沿虚线裁开</small></h2><div class="cards" style="grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)">`+
+  games.slice(k,k+6).map((g,i)=>`<div class="rule" style="--k:${uc[Math.floor((k+i)/3)]}"><h3>${g[0]}<small>第 ${k+i+1} 课 · 12 分钟</small></h3><p><b>准备</b> ${g[1]}</p><p><b>怎么玩</b> ${g[2]}</p><p><b>太简单了</b> ${g[3]}</p><p><b>太难了</b> ${g[4]}</p></div>`).join('')+'</div>'));
+</script>
+</body>
+</html>
