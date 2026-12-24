@@ -6,8 +6,9 @@
 <style>
 /* A4 打印稿：每个 .page 一页，虚线是裁剪线 */
 @page{size:A4;margin:12mm}
-:root{--ink:#1a1a3d;--soft:#585a7c;--line:#c9cee6;--tomato:#ff4b3e;--cobalt:#2748f0;--sun:#ffc928;--mint:#14b892}
+:root{color-scheme:light;--ink:#1a1a3d;--soft:#585a7c;--line:#c9cee6;--tomato:#ff4b3e;--cobalt:#2748f0;--sun:#ffc928;--mint:#14b892}
 *{box-sizing:border-box}
+html,body{background:#fff}
 body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:11pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{height:272mm;break-after:page;display:flex;flex-direction:column;gap:5mm;overflow:hidden}
 .page:last-child{break-after:auto}
